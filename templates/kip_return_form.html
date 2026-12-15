@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Вернуть из КИП: {{ dev.serial }}</h2>
+  <form method="post" action="{{ url_for('kip_return', dev_id=dev.id) }}">
+    <div class="field"><label>Дата</label><input type="date" name="date" value="{{ today }}"></div>
+    
+    <div class="field"><label>Куда</label>
+      <select name="target">
+        <option value="STOCK">В запас участка</option>
+        <option value="WORK">На рабочее место</option>
+      </select>
+    </div>
+    
+    <div class="field"><label>Рабочее место (если на место)</label>
+      <input type="text" name="work_loc" placeholder="Введите ID слота (например, speed_1)">
+    </div>
+    
+    <button class="btn primary" type="submit">Вернуть</button>
+  </form>
+</div>
+{% endblock %}

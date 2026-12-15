@@ -1,0 +1,27 @@
+{# modules/speedometers/templates/_verify_cell.html #}
+
+{% macro verify_date_cell(row) %}
+  {% if row.verify_status == 'not_found' %}
+    <span class="badge badge-kip-over">не найден</span>
+  {% elif row.pending_kip %}
+    <span class="badge badge-kip-warn">ожидает КИП</span>
+  {% elif row.last_verified_at %}
+    <span title="{{ row.last_verified_by or '—' }}">{{ row.last_verified_at }}</span>
+  {% else %}
+    <span style="color:#9ca3af;">—</span>
+  {% endif %}
+{% endmacro %}
+
+{% macro verify_icon(row) %}
+  {% if row.tag_status == 'unreadable' %}
+    <span title="Бирка нечитаема" style="color:#d97706;">⚠</span>
+  {% elif row.pending_kip %}
+    <span title="Требует проверки КИП" style="color:#d97706;">⚠</span>
+  {% elif row.verify_status == 'not_found' %}
+    <span title="Не найден" style="color:#dc2626;">✗</span>
+  {% elif row.last_verified_at %}
+    <span title="Сверено: {{ row.last_verified_at }} ({{ row.last_verified_by or '—' }})" style="color:#16a34a;">✓</span>
+  {% else %}
+    <span title="Не сверялся" style="color:#9ca3af;">?</span>
+  {% endif %}
+{% endmacro %}

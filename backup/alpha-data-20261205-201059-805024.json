@@ -1,0 +1,790 @@
+{
+  "meta": {
+    "schema_version": "6.0",
+    "revision": 0,
+    "last_saved_by": "",
+    "last_saved_at": "",
+    "backups_keep": 20,
+    "att_max_mb": 10
+  },
+  "device_types": [
+    {
+      "id": "DIS_ALFA_1M",
+      "name": "ДИС Альфа 1М",
+      "category": "Скоростемер",
+      "kip": 12,
+      "rep": 24,
+      "warn": 30,
+      "unit": "км/ч"
+    },
+    {
+      "id": "RT_02",
+      "name": "РТ-02",
+      "category": "Регулятор температуры",
+      "kip": 6,
+      "rep": 12,
+      "warn": 14,
+      "unit": "°C"
+    },
+    {
+      "id": "RT_02M",
+      "name": "РТ-02М",
+      "category": "Регулятор температуры",
+      "kip": 6,
+      "rep": 12,
+      "warn": 14,
+      "unit": "°C"
+    },
+    {
+      "id": "RDK_77M",
+      "name": "РДК-77М",
+      "category": "Регулятор давления",
+      "kip": 12,
+      "rep": 24,
+      "warn": 30,
+      "unit": "кПа"
+    },
+    {
+      "id": "RDE",
+      "name": "РДЭ",
+      "category": "Регулятор давления",
+      "kip": 12,
+      "rep": 24,
+      "warn": 30,
+      "unit": "кПа"
+    },
+    {
+      "id": "KVB_6",
+      "name": "КВБ-6-2фт",
+      "category": "Коммутатор",
+      "kip": 12,
+      "rep": 36,
+      "warn": 30,
+      "unit": "—"
+    }
+  ],
+  "locations": [
+    {
+      "id": "STOCK_UCH",
+      "name": "Запас участка",
+      "kind": "запас_участка",
+      "active": true
+    },
+    {
+      "id": "KIP",
+      "name": "КИП",
+      "kind": "кип",
+      "active": true
+    },
+    {
+      "id": "WRITE_OFF",
+      "name": "Списание",
+      "kind": "списание",
+      "active": true
+    },
+    {
+      "id": "G4_P01",
+      "name": "2 ВТП",
+      "kind": "рабочее",
+      "active": true
+    },
+    {
+      "id": "G4_P02",
+      "name": "2А ВТП",
+      "kind": "рабочее",
+      "active": true
+    },
+    {
+      "id": "G4_P03",
+      "name": "5 СТП",
+      "kind": "рабочее",
+      "active": true
+    },
+    {
+      "id": "G4_P04",
+      "name": "6 СТП",
+      "kind": "рабочее",
+      "active": true
+    }
+  ],
+  "employees": [
+    {
+      "id": "emp-001",
+      "fio": "Саламатин Т.Ю.",
+      "position": "ШНС АРС-4",
+      "active": true
+    },
+    {
+      "id": "emp-002",
+      "fio": "Борисова Е.",
+      "position": "ШН АРС-4",
+      "active": true
+    },
+    {
+      "id": "emp-003",
+      "fio": "Мурадов Э.",
+      "position": "ШН АРС-4",
+      "active": true
+    },
+    {
+      "id": "emp-1795453337239",
+      "fio": "Несмелов Г.В.",
+      "position": "ШН АРС-4",
+      "active": true
+    }
+  ],
+  "devices": [
+    {
+      "id": "dev-1795115590806",
+      "type_id": "DIS_ALFA_1M",
+      "serial": "562",
+      "year": 2001,
+      "kip_last": "2026-11-11",
+      "rep_last": "",
+      "state": "В КИП",
+      "loc": "KIP",
+      "pilot": false,
+      "note": ""
+    },
+    {
+      "id": "dev-1795363407062",
+      "type_id": "RT_02",
+      "serial": "2365",
+      "year": 2026,
+      "kip_last": "",
+      "rep_last": "",
+      "state": "Эксплуатация",
+      "loc": "STOCK_UCH",
+      "pilot": false,
+      "note": "",
+      "slot_id": "ts_5"
+    },
+    {
+      "id": "dev-1795365233873",
+      "type_id": "DIS_ALFA_1M",
+      "serial": "2569",
+      "year": 2001,
+      "kip_last": "",
+      "rep_last": "",
+      "state": "Эксплуатация",
+      "loc": "KIP",
+      "pilot": false,
+      "note": "",
+      "slot_id": "ret_3"
+    },
+    {
+      "id": "dev-1795366632922",
+      "type_id": "DIS_ALFA_1M",
+      "serial": "41",
+      "year": 2009,
+      "kip_last": "2026-06-10",
+      "rep_last": "2026-06-18",
+      "state": "Эксплуатация",
+      "loc": "G4_P01",
+      "pilot": false,
+      "note": ""
+    },
+    {
+      "id": "dev-1796486837034",
+      "type_id": "DIS_ALFA_1M",
+      "serial": "563",
+      "year": 0,
+      "kip_last": "2026-12-01",
+      "rep_last": "2026-12-05",
+      "state": "Эксплуатация",
+      "loc": "STOCK_UCH",
+      "pilot": false,
+      "note": "",
+      "slot_id": "speed_3"
+    },
+    {
+      "id": "dev-1796487137111",
+      "type_id": "DIS_ALFA_1M",
+      "serial": "54",
+      "year": 2001,
+      "kip_last": "2026-11-30",
+      "rep_last": "2026-12-04",
+      "state": "Эксплуатация",
+      "loc": "KIP",
+      "pilot": false,
+      "note": "",
+      "slot_id": "ret_4"
+    },
+    {
+      "id": "dev-1796489881223",
+      "type_id": "DIS_ALFA_1M",
+      "serial": "85",
+      "year": 2002,
+      "kip_last": "2026-12-01",
+      "rep_last": "",
+      "state": "Эксплуатация",
+      "loc": "KIP",
+      "pilot": false,
+      "note": "",
+      "slot_id": "speed_5"
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-1795115600499",
+      "ts": "2026-11-19T22:13",
+      "date": "2026-11-19",
+      "kind": "KIP_SEND",
+      "device": "dev-1795115590806",
+      "from": "STOCK_UCH",
+      "to": "KIP",
+      "who": "Иванов И.И.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1795364056515",
+      "ts": "2026-11-22T19:14",
+      "date": "2026-11-22",
+      "kind": "MOVE",
+      "device": "dev-1795363407062",
+      "from": "KIP",
+      "to": "STOCK_UCH",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796489372837",
+      "ts": "2026-12-05T19:49",
+      "date": "2026-12-05",
+      "kind": "INSTALL",
+      "device": "dev-1796487137111",
+      "from": "",
+      "to": "speed_5",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796489399116",
+      "ts": "2026-12-05T19:49",
+      "date": "2026-12-05",
+      "kind": "INSTALL",
+      "device": "dev-1796486837034",
+      "from": "",
+      "to": "speed_3",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796489761065",
+      "ts": "2026-12-05T19:56",
+      "date": "2026-12-05",
+      "kind": "INSTALL",
+      "device": "dev-1795365233873",
+      "from": "",
+      "to": "ret_3",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796489830665",
+      "ts": "2026-12-05T19:57",
+      "date": "2026-12-05",
+      "kind": "KIP_SEND",
+      "device": "dev-1796487137111",
+      "from": "STOCK_UCH",
+      "to": "KIP",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796489850250",
+      "ts": "2026-12-05T19:57",
+      "date": "2026-12-05",
+      "kind": "INSTALL",
+      "device": "dev-1796487137111",
+      "from": "speed_5",
+      "to": "ret_4",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796489898417",
+      "ts": "2026-12-05T19:58",
+      "date": "2026-12-05",
+      "kind": "INSTALL",
+      "device": "dev-1795363407062",
+      "from": "",
+      "to": "ts_5",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796490308625",
+      "ts": "2026-12-05T20:05",
+      "date": "2026-12-05",
+      "kind": "INSTALL",
+      "device": "dev-1796489881223",
+      "from": "",
+      "to": "speed_5",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796490311949",
+      "ts": "2026-12-05T20:05",
+      "date": "2026-12-05",
+      "kind": "KIP_SEND",
+      "device": "dev-1796489881223",
+      "from": "STOCK_UCH",
+      "to": "KIP",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796490342452",
+      "ts": "2026-12-05T20:05",
+      "date": "2026-12-05",
+      "kind": "INSTALL",
+      "device": "dev-1796489881223",
+      "from": "speed_5",
+      "to": "speed_2",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796490404243",
+      "ts": "2026-12-05T20:06",
+      "date": "2026-12-05",
+      "kind": "KIP_SEND",
+      "device": "dev-1796489881223",
+      "from": "KIP",
+      "to": "KIP",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1796490416900",
+      "ts": "2026-12-05T20:06",
+      "date": "2026-12-05",
+      "kind": "INSTALL",
+      "device": "dev-1796489881223",
+      "from": "speed_2",
+      "to": "speed_5",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    }
+  ],
+  "pilot_runs": [],
+  "audit_log": [
+    {
+      "ts": "2026-11-19T22:13",
+      "who": "Иванов И.И.",
+      "entity": "device",
+      "id": "dev-1795115590806",
+      "field": "created",
+      "old": "",
+      "new": "562"
+    },
+    {
+      "ts": "2026-11-19T22:13",
+      "who": "Иванов И.И.",
+      "entity": "device",
+      "id": "dev-1795115590806",
+      "field": "state",
+      "old": "Запас участка",
+      "new": "В КИП"
+    },
+    {
+      "ts": "2026-11-19T22:13",
+      "who": "Иванов И.И.",
+      "entity": "device",
+      "id": "dev-1795115590806",
+      "field": "loc",
+      "old": "STOCK_UCH",
+      "new": "KIP"
+    },
+    {
+      "ts": "2026-11-22T19:03",
+      "who": "Иванов И.И.",
+      "entity": "device",
+      "id": "dev-1795363407062",
+      "field": "created",
+      "old": "",
+      "new": "2365"
+    },
+    {
+      "ts": "2026-11-22T19:14",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795363407062",
+      "field": "state",
+      "old": "В КИП",
+      "new": "Запас участка"
+    },
+    {
+      "ts": "2026-11-22T19:14",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795363407062",
+      "field": "loc",
+      "old": "KIP",
+      "new": "STOCK_UCH"
+    },
+    {
+      "ts": "2026-11-22T19:33",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795365233873",
+      "field": "created",
+      "old": "",
+      "new": "2569"
+    },
+    {
+      "ts": "2026-11-22T19:57",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795366632922",
+      "field": "created",
+      "old": "",
+      "new": "41"
+    },
+    {
+      "ts": "2026-11-23T20:02",
+      "who": "Саламатин Т.Ю.",
+      "entity": "employee",
+      "id": "emp-1795453337239",
+      "field": "created",
+      "old": "",
+      "new": "Несмелов Георгий Владимирович"
+    },
+    {
+      "ts": "2026-11-23T21:39",
+      "who": "Саламатин Т.Ю.",
+      "entity": "object",
+      "id": "obj-1795459180094",
+      "field": "created",
+      "old": "",
+      "new": "СПСМ"
+    },
+    {
+      "ts": "2026-11-23T21:40",
+      "who": "Саламатин Т.Ю.",
+      "entity": "object",
+      "id": "obj-1795459208172",
+      "field": "created",
+      "old": "",
+      "new": "горка №4"
+    },
+    {
+      "ts": "2026-11-23T21:40",
+      "who": "Саламатин Т.Ю.",
+      "entity": "object",
+      "id": "obj-1795459244450",
+      "field": "created",
+      "old": "",
+      "new": "Спускная часть 4 горки"
+    },
+    {
+      "ts": "2026-11-23T21:41",
+      "who": "Саламатин Т.Ю.",
+      "entity": "object",
+      "id": "obj-1795459298474",
+      "field": "created",
+      "old": "",
+      "new": "ВТП"
+    },
+    {
+      "ts": "2026-11-23T21:41",
+      "who": "Саламатин Т.Ю.",
+      "entity": "object",
+      "id": "obj-1795459316245",
+      "field": "created",
+      "old": "",
+      "new": "СТП"
+    },
+    {
+      "ts": "2026-11-23T21:42",
+      "who": "Саламатин Т.Ю.",
+      "entity": "object",
+      "id": "obj-1795459356514",
+      "field": "created",
+      "old": "",
+      "new": "2 ВТП"
+    },
+    {
+      "ts": "2026-12-05T19:07",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796486837034",
+      "field": "created",
+      "old": "",
+      "new": "563"
+    },
+    {
+      "ts": "2026-12-05T19:12",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796487137111",
+      "field": "created",
+      "old": "",
+      "new": "54"
+    },
+    {
+      "ts": "2026-12-05T19:49",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796487137111",
+      "field": "state",
+      "old": "Запас участка",
+      "new": "Эксплуатация"
+    },
+    {
+      "ts": "2026-12-05T19:49",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796487137111",
+      "field": "slot_id",
+      "old": "",
+      "new": "speed_5"
+    },
+    {
+      "ts": "2026-12-05T19:49",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796486837034",
+      "field": "state",
+      "old": "Запас участка",
+      "new": "Эксплуатация"
+    },
+    {
+      "ts": "2026-12-05T19:49",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796486837034",
+      "field": "slot_id",
+      "old": "",
+      "new": "speed_3"
+    },
+    {
+      "ts": "2026-12-05T19:56",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795365233873",
+      "field": "state",
+      "old": "В КИП",
+      "new": "Эксплуатация"
+    },
+    {
+      "ts": "2026-12-05T19:56",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795365233873",
+      "field": "slot_id",
+      "old": "",
+      "new": "ret_3"
+    },
+    {
+      "ts": "2026-12-05T19:57",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796487137111",
+      "field": "state",
+      "old": "Эксплуатация",
+      "new": "В КИП"
+    },
+    {
+      "ts": "2026-12-05T19:57",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796487137111",
+      "field": "loc",
+      "old": "STOCK_UCH",
+      "new": "KIP"
+    },
+    {
+      "ts": "2026-12-05T19:57",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796487137111",
+      "field": "state",
+      "old": "В КИП",
+      "new": "Эксплуатация"
+    },
+    {
+      "ts": "2026-12-05T19:57",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796487137111",
+      "field": "slot_id",
+      "old": "speed_5",
+      "new": "ret_4"
+    },
+    {
+      "ts": "2026-12-05T19:58",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "created",
+      "old": "",
+      "new": "85"
+    },
+    {
+      "ts": "2026-12-05T19:58",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795363407062",
+      "field": "state",
+      "old": "Запас участка",
+      "new": "Эксплуатация"
+    },
+    {
+      "ts": "2026-12-05T19:58",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795363407062",
+      "field": "slot_id",
+      "old": "",
+      "new": "ts_5"
+    },
+    {
+      "ts": "2026-12-05T20:05",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "state",
+      "old": "Запас участка",
+      "new": "Эксплуатация"
+    },
+    {
+      "ts": "2026-12-05T20:05",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "slot_id",
+      "old": "",
+      "new": "speed_5"
+    },
+    {
+      "ts": "2026-12-05T20:05",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "state",
+      "old": "Эксплуатация",
+      "new": "В КИП"
+    },
+    {
+      "ts": "2026-12-05T20:05",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "loc",
+      "old": "STOCK_UCH",
+      "new": "KIP"
+    },
+    {
+      "ts": "2026-12-05T20:05",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "state",
+      "old": "В КИП",
+      "new": "Эксплуатация"
+    },
+    {
+      "ts": "2026-12-05T20:05",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "slot_id",
+      "old": "speed_5",
+      "new": "speed_2"
+    },
+    {
+      "ts": "2026-12-05T20:06",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "state",
+      "old": "Эксплуатация",
+      "new": "В КИП"
+    },
+    {
+      "ts": "2026-12-05T20:06",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "loc",
+      "old": "KIP",
+      "new": "KIP"
+    },
+    {
+      "ts": "2026-12-05T20:06",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "state",
+      "old": "В КИП",
+      "new": "Эксплуатация"
+    },
+    {
+      "ts": "2026-12-05T20:06",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1796489881223",
+      "field": "slot_id",
+      "old": "speed_2",
+      "new": "speed_5"
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj-1795459180094",
+      "parent_id": null,
+      "kind": "station",
+      "name": "СПСМ",
+      "code": "",
+      "note": ""
+    },
+    {
+      "id": "obj-1795459208172",
+      "parent_id": "obj-1795459180094",
+      "kind": "hill",
+      "name": "горка №4",
+      "code": "",
+      "note": ""
+    },
+    {
+      "id": "obj-1795459244450",
+      "parent_id": "obj-1795459208172",
+      "kind": "part_spusknaya",
+      "name": "Спускная часть 4 горки",
+      "code": "",
+      "note": ""
+    },
+    {
+      "id": "obj-1795459298474",
+      "parent_id": "obj-1795459244450",
+      "kind": "brake_position",
+      "name": "ВТП",
+      "code": "",
+      "note": ""
+    },
+    {
+      "id": "obj-1795459316245",
+      "parent_id": "obj-1795459244450",
+      "kind": "brake_position",
+      "name": "СТП",
+      "code": "",
+      "note": ""
+    },
+    {
+      "id": "obj-1795459356514",
+      "parent_id": "obj-1795459298474",
+      "kind": "retarder",
+      "name": "2 ВТП",
+      "code": "",
+      "note": ""
+    }
+  ],
+  "slot_types": [],
+  "vupz_types": [],
+  "valve_types": [],
+  "kzp_types": [],
+  "kip": []
+}

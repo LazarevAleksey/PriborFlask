@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="kpi">
+  <div><b>{{ s.total }}</b><span>Всего</span></div>
+  <div><b>{{ s.exp }}</b><span>Эксплуатация</span></div>
+  <div class="pilot"><b>{{ s.pilot }}</b><span>Опытная</span></div>
+  <div class="kip"><b>{{ s.kip }}</b><span>В КИП</span></div>
+  <div><b>{{ s.stock }}</b><span>Запас</span></div>
+  <div class="crit"><b>{{ s.bad_kip }}</b><span>Просрочено КИП</span></div>
+  <div class="crit"><b>{{ s.bad_rep }}</b><span>Просрочено замена</span></div>
+  <div class="warn"><b>{{ s.warn }}</b><span>Скоро</span></div>
+  <div><b>{{ s.off }}</b><span>Списано</span></div>
+  <div><b>{{ s.busy }}/{{ s.works }}</b><span>Мест занято</span></div>
+</div>
+
+<div class="card">
+  <h2>Места установки</h2>
+  {% for l in data.locations %}
+    {% set n = data.devices|selectattr('loc','equalto',l.id)|rejectattr('state','equalto','Списание')|list|length %}
+    <span class="chip">{{ l.name }}: {{ n }}</span>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>Критичные приборы (просрочено КИП → просрочено замена → скоро)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Прибор</th><th>Тип</th><th>Место</th><th>Проверка КИП</th><th>Замена</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for d, st in s.crit_rows %}
+      {% set t = data.device_types|selectattr('id','equalto',d.type_id)|first %}
+      {% set l = data.locations|selectattr('id','equalto',d.loc)|first %}
+      <tr class="{{ st.cls }}">
+        <td>{{ d.serial }}</td><td>{{ t.name }}</td><td>{{ l.name }}</td>
+        <td>{{ d.kip_last or '—' }} → {{ st.kip_next or '—' }}</td>
+        <td>{{ d.rep_last or '—' }} → {{ st.rep_next or '—' }}</td>
+        <td class="c"><span class="badge {{ st.badge }}">{{ st.label }}</span></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="small">Критичных нет</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

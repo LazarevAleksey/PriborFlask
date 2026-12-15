@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Добавить сотрудника</h2>
+  <form method="post" action="{{ url_for('employees') }}">
+    <div class="row2">
+      <div class="field"><label>ФИО</label><input name="fio" required></div>
+      <div class="field"><label>Должность</label><input name="position"></div>
+    </div>
+    <div class="field"><label>Кто добавляет</label>
+      <select name="who">{% for e in employees_active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}</select>
+    </div>
+    <button class="btn primary" type="submit">Добавить</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Сотрудники участка</h2>
+  <table>
+    <thead><tr><th>ФИО</th><th>Должность</th><th>Статус</th><th class="c">Действие</th></tr></thead>
+    <tbody>
+    {% for e in data.employees %}
+      <tr class="{{ '' if e.active else 'row-off' }}">
+        <td>{{ e.fio }}</td>
+        <td>{{ e.position or '—' }}</td>
+        <td>{% if e.active %}<span class="badge b-ok">активен</span>{% else %}<span class="badge b-off">уволен</span>{% endif %}</td>
+        <td class="c">
+          {% if e.active %}
+          <form method="post" action="{{ url_for('employee_dismiss', emp_id=e.id) }}" class="inline"
+                onsubmit="return confirm('Уволить {{ e.fio }}? История сохранится.');">
+            <button class="btn danger" type="submit">Уволить</button>
+          </form>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="small">Сотрудников нет</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{
+  "users": [
+    {
+      "id": "u-admin",
+      "login": "admin",
+      "password_hash": "scrypt:32768:8:1$r9310pwK1RhFg1xA$48cadfcaba8fed25086e2029373b0a56de6463c3184ecb581439c1c5da6472bbf02c996cedd57a831523e4ee0d870e736650850a4c07f9efaf1e2c1f4a597609",
+      "fio": "Администратор Системы",
+      "position": "Админ",
+      "role": "admin",
+      "active": true
+    },
+    {
+      "id": "u-2",
+      "login": "bickovec",
+      "password_hash": "scrypt:32768:8:1$pl49LosnzhDfciYL$91c389efaa13d608c19f6989e7ee291420b6829f1b41823f0d58b47357e5d45326d63320be62890ac292ad3c2dba7f33b25aee8991d5b27e32be80f7576e73f0",
+      "fio": "Быковец Александр Борисович",
+      "position": "ШНС",
+      "role": "kip",
+      "active": true,
+      "enterprise": "ШЧ-6",
+      "department": "КИП АРС"
+    },
+    {
+      "id": "u-3",
+      "login": "salamatin",
+      "password_hash": "scrypt:32768:8:1$nChoC9VlKe4LfBWj$8a75a450a6b32058c4cad2bb933183594dddf126fc9c9761b6c22c6f61f6798e6202ffa865c4df5eb31bc2b2d6c82304401b968c8b9f606a2792f66b244000fa",
+      "fio": "Саламатин Тимофей Юрьевич",
+      "position": "ШНС",
+      "role": "operation",
+      "active": true,
+      "enterprise": "ШЧ-6",
+      "department": "АРС-4"
+    },
+    {
+      "id": "u-4",
+      "login": "Nesmelov",
+      "password_hash": "scrypt:32768:8:1$zzCe0Wzv495MbQSs$8c97b8417a3acd53a329ad1ef9067cac8d8e6701e27bab3fb22d824b12687610d031e3096e15903f71b6709d771b54c33fb7caf539c307c43ac4f18c18cba4b7",
+      "fio": "Несмелов Георгий Владимирович",
+      "position": "ШН",
+      "role": "operation",
+      "active": true,
+      "enterprise": "ШЧ-6",
+      "department": "АРС-4"
+    }
+  ]
+}

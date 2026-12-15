@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <form method="get" action="{{ url_for('events') }}" style="display:flex;gap:8px">
+    <select name="kind">
+      <option value="">Все виды</option>
+      {% for k in ['REPLACE','MOVE','KIP_SEND','WRITE_OFF','PILOT_SET','PILOT_CLEAR', 'INSTALL'] %}
+        <option value="{{ k }}" {% if k==fkind %}selected{% endif %}>{{ k }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn primary" type="submit">Применить</button>
+  </form>
+</div>
+
+<div class="scroll"><table>
+  <thead><tr>
+    <th>Дата события</th><th>Внесено</th><th>Вид</th><th>Прибор</th>
+    <th>Откуда → Куда</th><th>Кто</th><th>Причина/коммент.</th>
+  </tr></thead>
+  <tbody>
+  {% for e in rows %}
+    {% set d = devices|selectattr('id','equalto',e.device)|first %}
+    {% set late = e.date and e.ts and e.date < e.ts[:10] %}
+    <tr>
+      <td>{{ e.date or '—' }} {% if late %}<span class="late">задним числом</span>{% endif %}</td>
+      <td class="small">{{ e.ts.replace('T',' ') }}</td>
+      <td>{{ e.kind }}</td>
+      <td>{{ d.serial if d else e.device }}</td>
+      <td>{{ e.from or '—' }} → {{ e.to or '—' }}</td>
+      <td>{{ e.who }}</td>
+      <td class="small">
+        {% if e.reason == 'FAULT' %}<span class="badge b-fault">неиспр.</span> {% endif %}
+        {{ e.fault or e.comment or '' }}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="small">Событий нет</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

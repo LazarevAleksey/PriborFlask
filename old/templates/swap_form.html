@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Замена из запаса участка</h2>
+  <p class="hint">Снятый прибор уходит в КИП. На его место ставится прибор из запаса участка.</p>
+  <form method="post" action="{{ url_for('swap') }}">
+    <input type="hidden" name="on_from" value="STOCK_UCH">
+    <div class="field"><label>Дата события</label><input type="date" name="date" value="{{ today }}"></div>
+    <div class="row2">
+      <div class="field"><label>Место (рабочее)</label>
+        <select name="place">
+          {% for l in data.locations if l.kind=='рабочее' and l.active %}
+            <option value="{{ l.id }}">{{ l.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Снят (в эксплуатации)</label>
+        <select name="off_id">
+          {% for d in data.devices if d.state=='Эксплуатация' %}
+            {% set l = data.locations|selectattr('id','equalto',d.loc)|first %}
+            <option value="{{ d.id }}">{{ d.serial }} ({{ l.name if l else '—' }})</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Установлен (из запаса)</label>
+      <select name="on_id">
+        {% for d in data.devices if d.state=='Запас участка' %}
+          <option value="{{ d.id }}">{{ d.serial }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field"><label>Куда уходит снятый</label>
+      <select name="off_to"><option value="KIP">В КИП</option><option value="SAME">Обратно на место (ошибочно снят)</option></select>
+    </div>
+    <div class="field"><label>Комментарий (обязателен при возврате на место)</label><textarea name="comment"></textarea></div>
+    <div class="field"><label>Причина</label>
+      <select name="reason"><option value="SCHEDULE">По сроку</option><option value="FAULT">По неисправности</option></select>
+    </div>
+    <div class="field"><label>Характер неисправности (заполните, если причина «по неисправности»)</label><textarea name="fault"></textarea></div>
+    <div class="field"><label>Кто выполняет</label>
+      <select name="who">{% for e in employees_active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}</select>
+    </div>
+    <button class="btn primary" type="submit">Провести замену</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Замена из КИП</h2>
+  <p class="hint">Снятый прибор уходит в КИП. На его место ставится прибор, вернувшийся из КИП.</p>
+  <form method="post" action="{{ url_for('swap') }}">
+    <input type="hidden" name="on_from" value="KIP">
+    <div class="field"><label>Дата события</label><input type="date" name="date" value="{{ today }}"></div>
+    <div class="row2">
+      <div class="field"><label>Место (рабочее)</label>
+        <select name="place">
+          {% for l in data.locations if l.kind=='рабочее' and l.active %}
+            <option value="{{ l.id }}">{{ l.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Снят (в эксплуатации)</label>
+        <select name="off_id">
+          {% for d in data.devices if d.state=='Эксплуатация' %}
+            {% set l = data.locations|selectattr('id','equalto',d.loc)|first %}
+            <option value="{{ d.id }}">{{ d.serial }} ({{ l.name if l else '—' }})</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Установлен (из КИП)</label>
+      <select name="on_id">
+        {% for d in data.devices if d.state=='В КИП' %}
+          <option value="{{ d.id }}">{{ d.serial }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field"><label>Куда уходит снятый</label>
+      <select name="off_to"><option value="KIP">В КИП</option><option value="SAME">Обратно на место (ошибочно снят)</option></select>
+    </div>
+    <div class="field"><label>Комментарий (обязателен при возврате на место)</label><textarea name="comment"></textarea></div>
+    <div class="field"><label>Причина</label>
+      <select name="reason"><option value="SCHEDULE">По сроку</option><option value="FAULT">По неисправности</option></select>
+    </div>
+    <div class="field"><label>Характер неисправности (заполните, если причина «по неисправности»)</label><textarea name="fault"></textarea></div>
+    <div class="field"><label>Кто выполняет</label>
+      <select name="who">{% for e in employees_active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}</select>
+    </div>
+    <button class="btn primary" type="submit">Провести замену</button>
+  </form>
+</div>
+
+{% endblock %}

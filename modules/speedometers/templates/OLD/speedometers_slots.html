@@ -1,0 +1,487 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<link rel="stylesheet" href="{{ url_for('speedometers.static', filename='speedometers.css') }}">
+
+<div class="page-header">
+  <div>
+    <a class="back" href="/">← На главную</a>
+    <h1 class="page-title">Устройства → Скоростемеры</h1>
+    <div class="page-subtitle">Все физические места типа «Скоростемер» на горке + запас участка. Всего строк: {{ total_count }}</div>
+  </div>
+</div>
+<!-- ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ -->
+<div class="segmented-control">
+  {# Сохраняем текущие фильтры при переключении #}
+  {% set query_parts = [] %}
+  {% for k, vals in current_filters.items() %}
+    {% for v in vals %}{% set _ = query_parts.append(k ~ '=' ~ v) %}{% endfor %}
+  {% endfor %}
+  {% set filter_str = ('&' ~ query_parts|join('&')) if query_parts else '' %}
+
+  <a href="?view=tree{{ filter_str }}" class="seg-btn {% if view == 'tree' %}active{% endif %}">
+    🌳 Дерево
+  </a>
+  <a href="?view=flat{{ filter_str }}" class="seg-btn {% if view == 'flat' %}active{% endif %}">
+    📋 Плоская таблица
+  </a>
+</div>
+<!-- ПАНЕЛЬ ПОИСКА -->
+<form method="get" action="" class="search-bar">
+  <input type="hidden" name="view" value="{{ view }}">
+  {% for k, vals in current_filters.items() %}
+    {% for v in vals %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+  {% endfor %}
+  {% if sort_field %}<input type="hidden" name="sort" value="{{ sort_field }}">{% endif %}
+  {% if sort_dir %}<input type="hidden" name="dir" value="{{ sort_dir }}">{% endif %}
+  
+  <input type="text" name="q" placeholder="Поиск по месту, номеру, модели..." value="{{ request.args.get('q', '') }}">
+  <button type="submit">Найти</button>
+  {% if request.args.get('q') %}
+    <a href="{{ request.path }}?view={{ view }}" style="padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 6px; text-decoration: none; color: #4b5563; height: 40px; display: inline-flex; align-items: center;">Сброс</a>
+  {% endif %}
+</form>
+{% from "_filters.html" import render_filters %}
+
+{% macro sort_header(label, field, current_sort, current_dir, base_url) %}
+  {# Формируем URL: сохраняем view, фильтры, поиск; убираем старые sort и dir #}
+  {% set url = base_url ~ '&sort=' ~ field ~ '&dir=' %}
+  {% if current_sort == field %}
+    {% if current_dir == 'asc' %}
+      {# Сейчас ASC -> следующий клик DESC #}
+      <a href="{{ url }}desc" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+        {{ label }} <span style="font-size: 10px;">▲</span>
+      </a>
+    {% elif current_dir == 'desc' %}
+      {# Сейчас DESC -> следующий клик сброс (без sort) #}
+      <a href="{{ base_url }}" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+        {{ label }} <span style="font-size: 10px;">▼</span>
+      </a>
+    {% else %}
+      {# Нет сортировки -> ASC #}
+      <a href="{{ url }}asc" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+        {{ label }} <span style="font-size: 10px; opacity: 0.3;">▲▼</span>
+      </a>
+    {% endif %}
+  {% else %}
+    {# Другое поле — при клике будет ASC #}
+    <a href="{{ url }}asc" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+      {{ label }} <span style="font-size: 10px; opacity: 0.3;">▲▼</span>
+    </a>
+  {% endif %}
+{% endmacro %}
+
+<form method="get" action="">
+  <input type="hidden" name="view" value="{{ view }}"> <!-- ВОТ ЭТА СТРОКА -->
+  {{ render_filters(filters_def, current_filters, filter_options) }}
+</form>
+{# Формируем базовый URL для сортировки (включая view и фильтры) #}
+{% set base_url = '?view=' ~ view ~ filter_str %}
+<div class="table-wrap">
+<table>
+    <thead>
+    <tr>
+      <th class="col-zone">{{ sort_header('Зона', 'zone', sort_field, sort_dir, base_url) }}</th>
+      {% if view == 'flat' %}
+        <th class="col-place">Устройство (цепочка)</th>
+      {% else %}
+        <th class="col-place">
+		  {% if view == 'flat' %}Устройство (цепочка){% else %}{{ sort_header('Место (Слот)', 'place', sort_field, sort_dir, base_url) }}{% endif %}
+		</th>
+      {% endif %}
+      <th class="col-container">Контейнер</th>
+      <th class="col-type">Тип</th>
+      <th class="col-model">{{ sort_header('Модель', 'model', sort_field, sort_dir, base_url) }}</th>
+      <th class="col-status">{{ sort_header('Статус', 'status', sort_field, sort_dir, base_url) }}</th>
+	  <th class="col-serial">Зав. №</th>
+      <th class="col-kip-date">{{ sort_header('Посл. проверка', 'kip_last', sort_field, sort_dir, base_url) }}</th>
+	  <th class="col-period">Периодичность</th> <!-- НОВЫЙ СТОЛБЕЦ -->
+	  <th class="col-kip-date">{{ sort_header('След. проверка', 'kip_next', sort_field, sort_dir, base_url) }}</th>
+      <th class="col-kip-status">{{ sort_header('КИП', 'kip_status', sort_field, sort_dir, base_url) }}</th>
+	  <th class="col-actions" style="width: 120px; text-align: right;">Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    {% set dev = row.device %}
+    {% set dtype = row.device_type %}
+    {% set container = row.container %}
+	
+	{% if view == 'flat' %}
+      <!-- РЕЖИМ ПЛОСКОЙ ТАБЛИЦЫ: выводим ВСЕ строки подряд -->
+      <tr class="row-main">
+        <td class="col-zone">{{ row.zone_display }}</td>
+        <td class="col-place">
+          {% if row.row_type == 'fuse' and row.chain %}
+            <!-- Цепочка для предохранителя -->
+            <div class="device-path">
+              {% for item in row.chain %}
+                {% if not loop.first %}<span class="sep">›</span>{% endif %}
+                {% if loop.last %}
+                  <span class="slot">{{ item }}</span>
+                {% elif 'муфта' in item|lower or 'стакан' in item|lower %}
+                  <span class="mufta">{{ item }}</span>
+                {% else %}
+                  <span class="place">{{ item }}</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% elif row.row_type == 'device' %}
+            <!-- Имя скоростемера -->
+            {{ row.place.name }} <span style="color:#9ca3af;font-size:12px;">({{ row.place.id }})</span>
+          {% else %}
+            —
+          {% endif %}
+        </td>
+        <td class="col-container">
+          {% if row.row_type == 'device' and row.container and row.container.props and row.container.props.container_kind %}
+            {% if row.container.props.container_kind == 'mufta' %}<span class="badge badge-mufta">Муфта</span>
+            {% elif row.container.props.container_kind == 'stakan' %}<span class="badge badge-stakan">Стакан</span>{% endif %}
+          {% else %}—{% endif %}
+        </td>
+        <td class="col-type">{{ row.category_name or ('Предохранитель' if row.row_type == 'fuse' else '—') }}</td>
+        <td class="col-model">{{ row.device_type.name if row.device_type else '—' }}</td>
+        <td class="col-status">
+          {% if row.status == 'busy' %}<span class="badge badge-busy">● Занято</span>
+          {% else %}<span class="badge badge-free">○ Свободно</span>{% endif %}
+        </td>
+        <td class="col-serial">{{ row.device.serial if row.device else '—' }}</td>
+		<td class="col-kip-date">{{ row.kip_last if row.kip_last else '—' }}</td>
+		<td class="col-period">{{ row.kip_period }}</td> <!-- НОВАЯ ЯЧЕЙКА -->
+		<td class="col-kip-date">{{ row.kip_next if row.kip_next else '—' }}</td>
+        <td class="col-kip-status">
+          {% if row.kip_status == 'ok' %}<span class="badge badge-kip-ok">В норме</span>
+          {% elif row.kip_status == 'warn' %}<span class="badge badge-kip-warn">Скоро</span>
+          {% elif row.kip_status == 'overdue' %}<span class="badge badge-kip-over">Просрочено</span>
+          {% else %}<span class="badge badge-kip-empty">—</span>{% endif %}
+        </td>
+		<td class="col-actions" style="text-align: right;">
+          {% if dev %}
+          <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.serial }}', '{{ dtype.name if dtype else '' }}', '{{ row.kip_last or '' }}')" class="btn" style="padding: 4px 8px; font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">Сверка</button>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+	
+    {% if row.row_type == 'device' %}
+      <tr class="row-main">
+        <td class="col-zone">{{ row.zone_display }}</td>
+        <td>{{ row.place.name }} <span style="color:#9ca3af;font-size:12px;">({{ row.place.id }})</span></td>
+        <td class="col-container">
+          {% if container and container.props and container.props.container_kind %}
+            {% if container.props.container_kind == 'mufta' %}<span class="badge badge-mufta">Муфта</span>
+            {% elif container.props.container_kind == 'stakan' %}<span class="badge badge-stakan">Стакан</span>{% endif %}
+          {% else %}—{% endif %}
+        </td>
+        <td class="col-type">{{ row.category_name or '—' }}</td>
+        <td class="col-model">{{ dtype.name if dtype else '—' }}</td>
+        <td class="col-status"><span class="badge badge-busy">● Занято</span></td>
+        <td class="col-serial">{{ dev.serial if dev else '—' }}</td>
+		<td class="col-kip-date">{{ row.kip_last if row.kip_last else '—' }}</td>
+		<td class="col-period">{{ row.kip_period }}</td> <!-- НОВАЯ ЯЧЕЙКА -->
+        <td class="col-kip-date">{{ row.kip_next if row.kip_next else '—' }}</td>
+        <td class="col-kip-status">
+          {% if row.kip_status == 'ok' %}<span class="badge badge-kip-ok">В норме</span>
+          {% elif row.kip_status == 'warn' %}<span class="badge badge-kip-warn">Скоро</span>
+          {% elif row.kip_status == 'overdue' %}<span class="badge badge-kip-over">Просрочено</span>
+          {% else %}<span class="badge badge-kip-empty">—</span>{% endif %}
+        </td>
+		<td class="col-actions" style="text-align: right;">
+          {% if dev %}
+          <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.serial }}', '{{ dtype.name if dtype else '' }}', '{{ row.kip_last or '' }}')" class="btn" style="padding: 4px 8px; font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">Сверка</button>
+          {% endif %}
+        </td>
+      </tr>
+
+    {% elif row.row_type == 'fuse' %}
+      <tr class="row-fuse">
+        <td class="col-zone">{{ row.zone_display }}</td>
+        <td class="place"><span class="tree-mark">{{ row.tree_mark }}</span>{{ row.place.name }}</td>
+        <td class="col-container">—</td>
+        <td class="col-type">Предохранитель</td>
+        <td class="col-model">{{ dtype.name if dtype else '—' }}</td>
+        <td class="col-status">
+          {% if dev %}<span class="badge badge-busy">● Занято</span>
+          {% else %}<span class="badge badge-free">○ Свободно</span>{% endif %}
+        </td>
+        <td class="col-serial">{{ dev.serial if dev else '—' }}</td>
+        <td class="col-kip-date">{{ row.kip_last if row.kip_last else '—' }}</td>
+        <td class="col-period">{{ row.kip_period }}</td>
+        <td class="col-kip-date">{{ row.kip_next if row.kip_next else '—' }}</td>
+        <td class="col-kip-status">
+          {% if row.kip_status == 'ok' %}<span class="badge badge-kip-ok">В норме</span>
+          {% elif row.kip_status == 'warn' %}<span class="badge badge-kip-warn">Скоро</span>
+          {% elif row.kip_status == 'overdue' %}<span class="badge badge-kip-over">Просрочено</span>
+          {% else %}<span class="badge badge-kip-empty">—</span>{% endif %}
+        </td>
+		<td class="col-actions" style="text-align: right;">
+          {% if dev %}
+          <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.serial }}', '{{ dtype.name if dtype else '' }}', '{{ row.kip_last or '' }}')" class="btn" style="padding: 4px 8px; font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">Сверка</button>
+          {% endif %}
+        </td>
+      </tr>
+
+    {% elif row.row_type == 'empty' %}
+      <tr class="row-empty">
+        <td class="col-zone">{{ row.zone_display }}</td>
+        <td>{{ row.place.name }} <span style="color:#9ca3af;font-size:12px;">({{ row.place.id }})</span></td>
+        <td class="col-container">—</td>
+        <td class="col-type">—</td>
+        <td class="col-model">—</td>
+        <td class="col-status"><span class="badge badge-free">○ Свободно</span></td>
+        <td class="col-serial">—</td>
+        <td class="col-kip-date">—</td>
+		<td class="col-period">—</td> <!-- НОВАЯ ЯЧЕЙКА -->
+        <td class="col-kip-date">—</td>
+        <td class="col-kip-status"><span class="badge badge-kip-empty">—</span></td>
+		<td class="col-actions"></td>
+      </tr>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<!-- ===== МОБИЛЬНЫЕ КАРТОЧКИ ===== -->
+<!-- ===== МОБИЛЬНЫЕ КАРТОЧКИ ===== -->
+<div class="card-view">
+
+  <!-- Панель сортировки -->
+  <div class="mobile-sort-bar">
+    <label>Сортировка:</label>
+    <select onchange="window.location.href=this.value">
+      <option value="{{ base_url }}">— без сортировки —</option>
+      {% for opt in [
+        ('zone', 'Зона'), ('model', 'Модель'), ('status', 'Статус'),
+        ('kip_last', 'Посл. проверка'), ('kip_next', 'След. проверка'), ('kip_status', 'КИП')
+      ] %}
+        <option value="{{ base_url }}&sort={{ opt[0] }}&dir=asc"
+          {% if sort_field == opt[0] and sort_dir == 'asc' %}selected{% endif %}>{{ opt[1] }} ▲</option>
+        <option value="{{ base_url }}&sort={{ opt[0] }}&dir=desc"
+          {% if sort_field == opt[0] and sort_dir == 'desc' %}selected{% endif %}>{{ opt[1] }} ▼</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  {% for row in rows %}
+    {% set dev = row.device %}
+    {% set dtype = row.device_type %}
+
+    {% if view == 'flat' %}
+      <!-- ПЛОСКАЯ: карточка = предохранитель или скоростемер -->
+      <div class="card">
+        <div class="card-main">
+          <!-- Зона 1: заголовок -->
+          <div class="card-header">
+            <div class="card-title-block">
+              <h3 class="card-title">{{ dtype.name if dtype else '—' }} {% if dev %}{{ dev.serial }}{% endif %}</h3>
+              <div class="card-meta">
+                {% if row.chain %}{{ row.chain | join(' › ') }}{% else %}— в запасе —{% endif %}
+              </div>
+            </div>
+            <div class="card-badges">
+              <span class="badge {% if row.status == 'busy' %}badge-busy{% else %}badge-free{% endif %}">
+                {% if row.status == 'busy' %}● Занято{% else %}○ Свободно{% endif %}
+              </span>
+            </div>
+          </div>
+
+          <!-- Зона 2: даты -->
+          {% if dev %}
+          <div class="card-dates">
+            <span>Посл.: {{ row.kip_last or '—' }}</span>
+            <span>Период: {{ row.kip_period }}</span>
+            <span>След.: {{ row.kip_next or '—' }}</span>
+            <span class="badge badge-kip-{% if row.kip_status == 'ok' %}ok{% elif row.kip_status == 'warn' %}warn{% else %}over{% endif %}">
+              {% if row.kip_status == 'ok' %}В норме
+              {% elif row.kip_status == 'warn' %}Скоро
+              {% elif row.kip_status == 'overdue' %}Просрочено
+              {% else %}—{% endif %}
+            </span>
+          </div>
+          {% endif %}
+
+          <!-- Зона 3: кнопки -->
+          {% if dev %}
+          <div class="card-actions">
+            <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.serial }}', '{{ dtype.name if dtype else '' }}', '{{ row.kip_last or '' }}')">Сверка</button>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+    {% else %}
+      <!-- ДЕРЕВО: карточка = скоростемер (с подстроками предохранителей) -->
+      {% if row.row_type == 'device' or row.row_type == 'empty' %}
+        <div class="card">
+          <div class="card-main">
+            <!-- Зона 1: заголовок -->
+            <div class="card-header">
+              <div class="card-title-block">
+                <h3 class="card-title">{{ row.place.name }}</h3>
+                <div class="card-meta">{{ row.zone_display }} · {{ dtype.name if dtype else '—' }} {% if dev %}· № {{ dev.serial }}{% endif %}</div>
+              </div>
+              <div class="card-badges">
+                {% if row.container and row.container.props.container_kind %}
+                  <span class="badge badge-{{ row.container.props.container_kind }}">
+                    {{ 'Муфта' if row.container.props.container_kind == 'mufta' else 'Стакан' }}
+                  </span>
+                {% endif %}
+                <span class="badge {% if row.status == 'busy' %}badge-busy{% else %}badge-free{% endif %}">
+                  {% if row.status == 'busy' %}● Занято{% else %}○ Свободно{% endif %}
+                </span>
+              </div>
+            </div>
+
+            <!-- Зона 2: даты -->
+            {% if dev %}
+            <div class="card-dates">
+              <span>Посл.: {{ row.kip_last or '—' }}</span>
+              <span>Период: {{ row.kip_period }}</span>
+              <span>След.: {{ row.kip_next or '—' }}</span>
+              <span class="badge badge-kip-{% if row.kip_status == 'ok' %}ok{% elif row.kip_status == 'warn' %}warn{% else %}over{% endif %}">
+                {% if row.kip_status == 'ok' %}В норме
+                {% elif row.kip_status == 'warn' %}Скоро
+                {% elif row.kip_status == 'overdue' %}Просрочено
+                {% else %}—{% endif %}
+              </span>
+            </div>
+            {% endif %}
+
+            <!-- Зона 3: кнопки -->
+            {% if dev %}
+            <div class="card-actions">
+              <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.serial }}', '{{ dtype.name if dtype else '' }}', '{{ row.kip_last or '' }}')">Сверка</button>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+      {% elif row.row_type == 'fuse' %}
+        <!-- Подстрока предохранителя -->
+        <div class="card-subrow">
+          <div class="card-subrow-top">
+            <span style="color:#4b5563;">├─ {{ row.place.name }}</span>
+            <span style="font-weight:500;">{{ dtype.name if dtype else '—' }} {% if dev %}{{ dev.serial }}{% endif %}</span>
+            <span class="badge {% if row.status == 'busy' %}badge-busy{% else %}badge-free{% endif %}">
+              {% if row.status == 'busy' %}● Занято{% else %}○ Свободно{% endif %}
+            </span>
+          </div>
+          {% if dev %}
+          <div class="card-subrow-dates">
+            <span>Посл.: {{ row.kip_last or '—' }}</span>
+            <span>Период: {{ row.kip_period }}</span>
+            <span>След.: {{ row.kip_next or '—' }}</span>
+            <span class="badge badge-kip-{% if row.kip_status == 'ok' %}ok{% elif row.kip_status == 'warn' %}warn{% else %}over{% endif %}">
+              {% if row.kip_status == 'ok' %}В норме
+              {% elif row.kip_status == 'warn' %}Скоро
+              {% elif row.kip_status == 'overdue' %}Просрочено
+              {% else %}—{% endif %}
+            </span>
+          </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</div>
+<!-- МОДАЛКА СВЕРКИ -->
+<div class="modal-backdrop" id="verify-modal">
+  <div class="modal">
+    <div class="modal-header">Сверка прибора</div>
+    <form method="post" action="/speedometers/verify_ok" id="verify-form">
+      <input type="hidden" name="device_id" id="verify-device-id">
+	  <input type="hidden" name="return_url" id="verify-return-url">
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Заводской номер</label>
+          <input type="text" id="verify-serial" disabled>
+        </div>
+        <div class="form-group">
+          <label>Модель</label>
+          <input type="text" id="verify-model" disabled>
+        </div>
+        <div class="form-group">
+          <label>Дата последней проверки</label>
+          <input type="text" id="verify-kip" disabled>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-close" onclick="closeVerifyModal()">Отмена</button>
+        <button type="submit" formaction="/speedometers/verify_not_found" class="btn" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a;">Не найден</button>
+        <button type="button" class="btn" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca;" onclick="showMismatchForm()">Есть расхождения</button>
+        <button type="submit" class="btn btn-primary">Всё верно</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- МОДАЛКА РАСХОЖДЕНИЙ -->
+<div class="modal-backdrop" id="mismatch-modal">
+  <div class="modal">
+    <div class="modal-header">Исправление данных</div>
+    <form method="post" action="/speedometers/verify_mismatch">
+      <input type="hidden" name="device_id" id="mismatch-device-id">
+	  <input type="hidden" name="return_url" id="mismatch-return-url"> <!-- ДОБАВИТЬ -->
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Заводской номер</label>
+          <input type="text" name="serial" id="mismatch-serial">
+        </div>
+        <div class="form-group">
+          <label>Модель (ID)</label>
+          <input type="text" name="type_id" id="mismatch-type-id">
+        </div>
+        <div class="form-group">
+          <label>Год</label>
+          <input type="number" name="year" id="mismatch-year">
+        </div>
+        <div class="form-group">
+          <label>Дата КИП</label>
+          <input type="text" name="kip_last" id="mismatch-kip" placeholder="ГГГГ-ММ-ДД">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-close" onclick="closeMismatchModal()">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  let _verifyDeviceId = null;
+
+  function openVerifyModal(id, serial, model, kip) {
+    _verifyDeviceId = id;
+    document.getElementById('verify-device-id').value = id;
+    document.getElementById('verify-serial').value = serial;
+    document.getElementById('verify-model').value = model;
+    document.getElementById('verify-kip').value = kip;
+    document.getElementById('verify-modal').classList.add('open');
+	document.getElementById('verify-return-url').value = window.location.pathname + window.location.search;
+  }
+
+  function closeVerifyModal() {
+    document.getElementById('verify-modal').classList.remove('open');
+  }
+
+  function showMismatchForm() {
+    document.getElementById('verify-modal').classList.remove('open');
+    document.getElementById('mismatch-device-id').value = _verifyDeviceId;
+    // Копируем текущие значения (можно расширить, если передавать year и type_id)
+    document.getElementById('mismatch-serial').value = document.getElementById('verify-serial').value;
+    document.getElementById('mismatch-type-id').value = '';
+    document.getElementById('mismatch-year').value = '';
+    document.getElementById('mismatch-kip').value = document.getElementById('verify-kip').value;
+    document.getElementById('mismatch-modal').classList.add('open');
+	document.getElementById('mismatch-return-url').value = window.location.pathname + window.location.search; // <-- ДОБАВИТЬ
+  }
+
+  function closeMismatchModal() {
+    document.getElementById('mismatch-modal').classList.remove('open');
+  }
+</script>
+{% endblock %}

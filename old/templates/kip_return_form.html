@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Вернуть из КИП: {{ dev.serial }}</h2>
+  <form method="post" action="{{ url_for('kip_return', dev_id=dev.id) }}">
+    <div class="field"><label>Дата</label><input type="date" name="date" value="{{ today }}"></div>
+    <div class="field"><label>Куда</label>
+      <select name="target">
+        <option value="STOCK">В запас участка</option>
+        <option value="WORK">На рабочее место</option>
+      </select></div>
+    <div class="field"><label>Рабочее место (если на место)</label>
+      <select name="work_loc">
+        <option value="">—</option>
+        {% for l in data.locations if l.kind=='рабочее' and l.active %}
+          <option value="{{ l.id }}">{{ l.name }}</option>
+        {% endfor %}
+      </select></div>
+    <div class="field"><label>Кто</label>
+      <select name="who">{% for e in data.employees if e.active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}</select></div>
+    <button class="btn primary" type="submit">Вернуть</button>
+  </form>
+</div>
+{% endblock %}

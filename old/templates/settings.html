@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Настройки</h2>
+  <form method="post" action="{{ url_for('settings') }}">
+    <div class="row2">
+      <div class="field"><label>Хранить бэкапов</label>
+        <input type="number" name="backups_keep" min="1" max="200" value="{{ data.meta.backups_keep|default(20) }}">
+      </div>
+      <div class="field"><label>Лимит вложения, МБ</label>
+        <input type="number" name="att_max_mb" min="1" max="50" value="{{ data.meta.att_max_mb|default(10) }}">
+      </div>
+    </div>
+    <div class="field"><label>Кто сохраняет</label>
+      <select name="who">
+        {% for e in employees_active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="btn primary" type="submit">Сохранить</button>
+  </form>
+</div>
+{% endblock %}

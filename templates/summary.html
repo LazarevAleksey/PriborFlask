@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="kpi">
+  <div><b>{{ s.total }}</b><span>Всего</span></div>
+  <div><b>{{ s.exp }}</b><span>Эксплуатация</span></div>
+  <div class="pilot"><b>{{ s.pilot }}</b><span>Опытная</span></div>
+  <div class="kip"><b>{{ s.kip }}</b><span>В КИП</span></div>
+  <div><b>{{ s.stock }}</b><span>Запас</span></div>
+  <div class="crit"><b>{{ s.bad_kip }}</b><span>Просрочено КИП</span></div>
+  <div class="crit"><b>{{ s.bad_rep }}</b><span>Просрочено замена</span></div>
+  <div class="warn"><b>{{ s.warn }}</b><span>Скоро</span></div>
+  <div><b>{{ s.off }}</b><span>Списано</span></div>
+  <div><b>{{ s.busy }}</b><span>Мест занято</span></div>
+</div>
+
+<div class="card">
+  <h2>Места установки (по зонам)</h2>
+  {% for zone_id, zone_name in [('down_btp_stp', 'Зона ВТП'), ('down_stp_path', 'Зона СТП'), ('park', 'Парковая зона')] %}
+    <div style="margin-bottom: 10px;">
+      <strong>{{ zone_name }}:</strong>
+      <span class="chip">Занято: {{ s.zone_stats.get(zone_id, {}).get('occupied', 0) }} / {{ s.zone_stats.get(zone_id, {}).get('total', 0) }}</span>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>Критичные приборы (просрочено КИП → просрочено замена → скоро)</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Прибор</th><th>Тип</th><th>Место</th><th>Проверка КИП</th><th>Замена</th><th>Статус</th></tr>
+      </thead>
+      <tbody>
+      {% for d, st in s.crit_rows %}
+        {% set t = refs.device_types|selectattr('id','equalto',d.type_id)|first %}
+        <tr class="{{ st.cls }}">
+          <td>{{ d.serial }}</td>
+          <td>{{ t.name if t else '—' }}</td>
+          <td>
+            {% if d.slot_id %}
+              {{ d.slot_id }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td>{{ d.kip_last or '—' }} → {{ st.kip_next or '—' }}</td>
+          <td>{{ d.rep_last or '—' }} → {{ st.rep_next or '—' }}</td>
+          <td class="c"><span class="badge {{ st.badge }}">{{ st.label }}</span></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="small">Критичных нет</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

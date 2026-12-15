@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% from "_filters.html" import render_filters %}
+{% block content %}
+<style>
+  .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .page-title { font-size: 20px; margin: 0 0 4px; }
+  .page-subtitle { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+
+  .table-wrap { background: #fff; border-radius: 8px; border: 1px solid #e5e7eb; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  
+  thead th {
+    background: #1e3a5f; color: #ffffff; text-align: left; padding: 10px 12px;
+    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  
+  tbody td { padding: 10px 12px; border-top: 1px solid #e5e7eb; vertical-align: middle; }
+  tbody tr:hover { background: #f9fafb; }
+
+  .col-num { width: 40px; color: #9ca3af; text-align: center; }
+  .col-serial { width: 100px; }
+  .col-rating { width: 70px; }
+  .col-control { width: 90px; }
+  .col-device { }
+  .col-status { width: 120px; }
+
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+  .badge-busy { background: #fee2e2; color: #991b1b; }
+  .badge-free { background: #d1fae5; color: #065f46; }
+
+  .device-path { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .device-path .place { font-weight: 500; }
+  .device-path .sep { color: #9ca3af; }
+  .device-path .slot { color: #4b5563; }
+  .device-path .mufta { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #e0e7ff; color: #3730a3; font-size: 11px; font-weight: 500; }
+    /* Стили для фильтров */
+  .filters { 
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; 
+    background: #fff; padding: 12px 16px; border-radius: 8px; 
+    border: 1px solid #e5e7eb; margin-bottom: 16px; 
+  }
+  .filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 140px; }
+  .filter-group label { font-size: 12px; color: #6b7280; font-weight: 500; }
+  .filter-group select { 
+    padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 6px; 
+    font-size: 13px; background: #fff; min-height: 32px; 
+  }
+  .filter-group select[multiple] { min-height: 70px; }
+  .filter-actions { display: flex; gap: 8px; margin-left: auto; }
+  .btn { 
+    padding: 7px 14px; border-radius: 6px; border: 1px solid #d1d5db; 
+    background: #fff; cursor: pointer; font-size: 13px; font-weight: 500; 
+    text-decoration: none; display: inline-block; 
+  }
+  .btn-primary { background: #1e40af; color: #fff; border-color: #1e40af; }
+  .btn-primary:hover { background: #1e3a8a; }
+  .btn:hover { background: #f3f4f6; }
+</style>
+
+<div class="page-header">
+  <div>
+    <a class="back" href="/" style="display:inline-block; margin-bottom:12px; color:#1e40af; text-decoration:none; font-size:13px;">← На главную</a>
+    <h1 class="page-title">Реестр приборов → Предохранители</h1>
+    <div class="page-subtitle">Перечень всех предохранителей и их статус. Всего: {{ total_count }}</div>
+  </div>
+</div>
+<!-- Вставляем блок фильтров -->
+<form method="get" action="">
+  {{ render_filters(filters_def, current_filters, filter_options) }}
+</form>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="col-num">#</th>
+      <th>Предохранитель</th>
+      <th class="col-serial">Зав. №</th>
+      <th class="col-rating">Номинал</th>
+      <th class="col-control">Контроль</th>
+      <th class="col-device">Устройство (место установки)</th>
+      <th class="col-status">Статус</th>
+	  <th class="col-actions">Действия</th> <!-- НОВАЯ КОЛОНКА -->
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td class="col-num">{{ loop.index }}</td>
+      <td>{{ row.type_name }}</td>
+      <td class="col-serial">{{ row.serial or '—' }}</td>
+      <td class="col-rating">{{ row.rating }}А</td>
+      <td class="col-control">{{ row.control }}</td>
+      
+      <td class="col-device">
+        {% if row.chain %}
+          <div class="device-path">
+            {% for item in row.chain %}
+              {% if not loop.first %}<span class="sep">›</span>{% endif %}
+              {% if loop.last and row.chain|length > 1 %}
+                <span class="slot">{{ item }}</span>
+              {% elif 'муфта' in item|lower or 'стакан' in item|lower %}
+                <span class="mufta">{{ item }}</span>
+              {% else %}
+                <span class="place">{{ item }}</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <span style="color:#9ca3af; font-style:italic;">— (в запасе) —</span>
+        {% endif %}
+      </td>
+      
+      <td class="col-status">
+        {% if row.status == 'Эксплуатация' %}
+          <span class="badge badge-busy">● Эксплуатация</span>
+        {% elif row.status == 'Запас участка' %}
+          <span class="badge badge-free">○ Запас участка</span>
+        {% else %}
+          <span class="badge" style="background:#f3f4f6; color:#6b7280;">{{ row.status }}</span>
+        {% endif %}
+      </td>
+	        <!-- НОВАЯ ЯЧЕЙКА ДЕЙСТВИЙ -->
+      <td class="col-actions" style="text-align: right; white-space: nowrap;">
+        {% if row.status == 'Запас участка' %}
+          <a href="/registry/fuses/install?device_id={{ row.device_id }}" class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;">Установить</a>
+        {% elif row.status == 'Эксплуатация' %}
+          <form method="post" action="/registry/fuses/remove" style="display:inline;" onsubmit="return confirm('Снять предохранитель?');">
+            <input type="hidden" name="device_id" value="{{ row.device_id }}">
+            <button type="submit" class="btn btn-danger" style="padding: 4px 10px; font-size: 12px; color: #991b1b; border-color: #fecaca;">Снять</button>
+          </form>
+        {% else %}
+          —
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .page-header { margin-bottom: 16px; }
+  .page-title { font-size: 20px; margin: 0 0 4px; }
+  .form-wrap { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e5e7eb; max-width: 500px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #374151; }
+  .form-group select { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+  .btn { padding: 8px 16px; border-radius: 6px; border: none; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn-primary { background: #1e40af; color: #fff; }
+  .btn-primary:hover { background: #1e3a8a; }
+  .btn-secondary { background: #f3f4f6; color: #374151; }
+  .btn-secondary:hover { background: #e5e7eb; }
+</style>
+
+<div class="page-header">
+  <a class="back" href="/registry/fuses" style="color:#1e40af; text-decoration:none; font-size:13px;">← Назад к реестру</a>
+  <h1 class="page-title">Установка предохранителя</h1>
+  <div class="page-subtitle">Выберите свободное гнездо для прибора {{ device.serial }}</div>
+</div>
+
+<div class="form-wrap">
+  <form method="post" action="/registry/fuses/install">
+    <input type="hidden" name="device_id" value="{{ device.id }}">
+    
+    <div class="form-group">
+      <label>Выберите свободное гнездо</label>
+      <select name="slot_id" required>
+        <option value="">— Выберите место —</option>
+        {% for slot in free_slots %}
+          <option value="{{ slot.slot_id }}">{{ slot.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+      <button type="submit" class="btn btn-primary">Установить</button>
+      <a href="/registry/fuses" class="btn btn-secondary">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

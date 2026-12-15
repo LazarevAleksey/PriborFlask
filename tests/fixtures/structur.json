@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    { "id": "speed_ntp_01", "type": "slot_speed", "name": "ДИС 1НТП",
+      "props": { "zone": "park", "bunch": 1, "track": 1 } },
+    { "id": "speed_ntp_01_mufta", "type": "slot_mufta", "name": "Муфта",
+      "parent_id": "speed_ntp_01", "props": { "container_kind": "mufta" } },
+    { "id": "speed_ntp_02", "type": "slot_speed", "name": "ДИС 2НТП",
+      "props": { "zone": "park", "bunch": 1, "track": 2 } },
+    { "id": "speed_ntp_02_mufta", "type": "slot_mufta", "name": "Муфта",
+      "parent_id": "speed_ntp_02", "props": { "container_kind": "stakan" } },
+    { "id": "speed_ntp_02_slot_fuse_1", "type": "slot_fuse", "name": "Элемент 1",
+      "props": { "parent_id": "speed_ntp_02_mufta", "is_child": true } },
+    { "id": "speed_ntp_02_slot_fuse_2", "type": "slot_fuse", "name": "Элемент 2",
+      "props": { "parent_id": "speed_ntp_02_mufta", "is_child": true } },
+    { "id": "speed_stp_01", "type": "slot_speed", "name": "ДИС 1СТП",
+      "props": { "zone": "down_stp_path", "bunch": 1, "track": null } }
+  ]
+}

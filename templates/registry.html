@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="toolbar">
+  <form method="get" action="{{ url_for('registry') }}" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <select name="type">
+      <option value="">Все типы</option>
+      {% for t in refs.device_types %}
+        <option value="{{ t.id }}" {% if t.id==ftype %}selected{% endif %}>{{ t.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="state">
+      <option value="">Все состояния</option>
+      {% for s in ['Эксплуатация','Запас участка','В КИП','Списание'] %}
+        <option value="{{ s }}" {% if s==fstate %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <select name="pilot">
+      <option value="">Все</option>
+      <option value="1" {% if fpilot=='1' %}selected{% endif %}>Только опытные</option>
+      <option value="0" {% if fpilot=='0' %}selected{% endif %}>Без опытных</option>
+    </select>
+    <button class="btn primary" type="submit">Применить</button>
+    <a class="btn" href="{{ url_for('registry') }}">Сбросить</a>
+    {% if session.get('role') in ['kip', 'admin'] %}
+      <a class="btn" href="{{ url_for('device_new') }}">+ Прибор</a>
+    {% endif %}
+  </form>
+</div>
+
+<div class="scroll">
+<table>
+  <thead>
+    <tr>
+      <th class="c">№</th>
+      <th>Зав. №</th>
+      <th>Тип</th>
+      <th class="c">Год</th>
+      <th>Проверка КИП</th>
+      <th class="c">След. КИП</th>
+      <th>Замена</th>
+      <th class="c">След. замена</th>
+      <th>Состояние</th>
+      <th>Место</th>
+      <th class="c">Опытн.</th>
+      <th class="c">Статус</th>
+      <th class="c">Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for d, st in rows %}
+    {% set t = refs.device_types|selectattr('id','equalto',d.type_id)|first %}
+    <tr class="{{ st.cls }}">
+      <td class="c">{{ loop.index }}</td>
+      <td>{{ d.serial }}</td>
+      <td>{{ t.name if t else '—' }}</td>
+      <td class="c">{{ d.year or '—' }}</td>
+      <td>{{ d.kip_last or '—' }}</td>
+      <td class="c">{{ st.kip_next or '—' }}</td>
+      <td>{{ d.rep_last or '—' }}</td>
+      <td class="c">{{ st.rep_next or '—' }}</td>
+      <td>{{ d.state }}</td>
+      <td>
+        {% if d.slot_id %}
+            {{ slot_names.get(d.slot_id, d.slot_id) }}
+        {% else %}
+            — (не установлен)
+        {% endif %}
+      </td>
+      <td class="c">{% if d.pilot %}<span class="badge b-pilot">опытн.</span>{% endif %}</td>
+      <td class="c"><span class="badge {{ st.badge }}">{{ st.label }}</span></td>
+      <td class="c">
+        {% if d.state in ['Эксплуатация','Запас участка'] and session.get('role') in ['operation', 'admin'] %}
+          <form class="inline" method="post" action="{{ url_for('kip_send', dev_id=d.id) }}">
+            <input type="hidden" name="date" value="{{ now_iso }}">
+            <button class="btn" type="submit">В КИП</button>
+          </form>
+        {% endif %}
+        
+        {% if d.state == 'В КИП' and session.get('role') in ['kip', 'admin'] %}
+          <a class="btn" href="{{ url_for('kip_return', dev_id=d.id) }}">Из КИП</a>
+        {% endif %}
+        
+        {% if d.state in ['Запас участка', 'В КИП'] and d.kip_last and session.get('role') in ['operation', 'admin'] %}
+          <button class="btn primary" onclick="openInstallModal('{{ d.id }}', '{{ d.type_id }}')">Установить</button>
+        {% elif d.state in ['Запас участка', 'В КИП'] and not d.kip_last %}
+          <span class="badge b-warn" title="Нет дат проверки">Не готов</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="13" class="small">Приборов нет</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<div class="legend">
+  <span><i style="background:var(--ok)"></i>в норме</span>
+  <span><i style="background:var(--warn)"></i>скоро</span>
+  <span><i style="background:var(--bad)"></i>просрочено (КИП приоритетнее)</span>
+  <span><i style="background:var(--stock)"></i>запас участка</span>
+  <span><i style="background:var(--kip)"></i>в КИП</span>
+  <span><i style="background:var(--pilot)"></i>опытная</span>
+</div>
+
+<!-- Модальное окно для установки -->
+<div id="installModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+  <div style="background:#fff; padding:20px; border-radius:8px; width:500px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+    <h3 style="margin-top:0;">Установка прибора</h3>
+    <form id="installForm" method="post" action="">
+      <div class="field">
+        <label>Дата установки</label>
+        <input type="date" name="date" id="installDate" required style="width:100%; padding:6px;">
+      </div>
+      
+      <div class="field" id="workLocField">
+        <label>Рабочее место</label>
+        <div style="display:flex; gap:10px; margin-bottom:5px;">
+          <input type="text" id="slotDisplay" readonly placeholder="Нажмите 'Выбрать'" style="flex:1; padding:6px; background:#f0f0f0;">
+          <button type="button" class="btn primary" onclick="openSlotModal()">Выбрать</button>
+        </div>
+        <input type="hidden" name="work_loc" id="installSlotId">
+        <small style="color:#e67e22;">Нажмите «Выбрать», чтобы указать место из структуры</small>
+      </div>
+
+      <div style="margin-top:20px; text-align:right;">
+        <button type="button" class="btn" onclick="closeInstallModal()">Отмена</button>
+        <button type="submit" class="btn primary">Установить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Модальное окно выбора слота (дерево) -->
+<div id="slotModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1001; justify-content:center; align-items:center;">
+  <div style="background:#fff; padding:20px; border-radius:8px; width:600px; max-height:80vh; overflow-y:auto;">
+    <h3 style="margin-top:0;">Выберите слот</h3>
+    <input type="text" id="slotSearch" placeholder="Поиск по имени..." oninput="filterTree()" style="width:100%; margin-bottom:10px; padding:6px;">
+    <div id="slotTree" style="max-height: 400px; overflow-y: auto; border: 1px solid #ccc; padding: 10px;">
+        <!-- Дерево будет здесь -->
+    </div>
+    <div style="margin-top:15px; text-align:right;">
+        <button class="btn primary" onclick="confirmSlot()">Выбрать</button>
+        <button class="btn" onclick="closeSlotModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script>
+	let slotsData = [];
+	let selectedSlotId = null;
+	let currentTypeId = "";
+
+	// Открытие формы установки
+	function openInstallModal(devId, typeId) {
+		document.getElementById('installForm').action = "/devices/" + devId + "/install";
+		document.getElementById('installDate').value = new Date().toISOString().slice(0,10);
+		document.getElementById('installSlotId').value = "";
+		document.getElementById('slotDisplay').value = "";
+		currentTypeId = typeId;
+		
+		document.getElementById('installModal').style.display = 'flex';
+	}
+
+	function closeInstallModal() {
+		document.getElementById('installModal').style.display = 'none';
+	}
+
+	// Открытие дерева
+	function openSlotModal() {
+		fetch('/api/free_slots?type_id=' + currentTypeId)
+			.then(res => res.json())
+			.then(data => {
+				slotsData = data;
+				renderTree();
+				document.getElementById('slotModal').style.display = 'flex';
+			});
+	}
+
+	function closeSlotModal() {
+		document.getElementById('slotModal').style.display = 'none';
+	}
+
+	// Отрисовка дерева с возможностью сворачивания
+	function renderTree() {
+		const container = document.getElementById('slotTree');
+		container.innerHTML = '';
+		
+		const roots = slotsData.filter(n => !n.parent_id || !slotsData.find(p => p.id === n.parent_id));
+		
+    function drawNode(parentEl, node, level) {
+        const wrapper = document.createElement('div');
+        wrapper.style.marginLeft = (level * 20) + 'px';
+        
+        // Ищем детей
+        const children = slotsData.filter(c => c.parent_id === node.id);
+        const hasChildren = children.length > 0;
+        
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.alignItems = 'center';
+        row.style.padding = '2px 0';
+        
+        // Кнопка сворачивания
+        const toggleBtn = document.createElement('span');
+        toggleBtn.style.width = '20px';
+        toggleBtn.style.cursor = 'pointer';
+        toggleBtn.style.userSelect = 'none';
+        toggleBtn.textContent = hasChildren ? '▼' : '';
+        row.appendChild(toggleBtn);
+        
+        // Иконка статуса и название
+        let icon = '📄';
+        if (node.type === 'track_section') icon = '🛤️';
+        else if (node.type === 'switch') icon = '🔀';
+        else if (node.type === 'retarder') icon = '🛑';
+        else if (node.type === 'slot_speed') icon = '🚥';
+
+        const statusIcon = node.is_occupied ? '🔴' : '🟢';
+        const label = document.createElement('span');
+        label.innerHTML = ` ${icon} ${statusIcon} <b>${node.name}</b>`;
+        
+        // Логика выбора
+        const canSelect = node.is_selectable && !node.is_occupied;
+        if (canSelect) {
+            label.style.cursor = 'pointer';
+            label.className = 'slot-label';
+            label.onclick = () => {
+                document.querySelectorAll('.slot-label').forEach(d => d.style.background = 'transparent');
+                label.style.background = '#d4edda';
+                selectedSlotId = node.id;
+            };
+        } else {
+            label.style.color = '#999';
+            if (node.is_occupied) label.title = "Место занято";
+            else if (!node.is_selectable) label.title = "Сюда нельзя ставить этот тип";
+        }
+        row.appendChild(label);
+        wrapper.appendChild(row);
+        
+        // Дети (сворачивание)
+        if (hasChildren) {
+            const childContainer = document.createElement('div');
+            children.forEach(c => drawNode(childContainer, c, level + 1));
+            wrapper.appendChild(childContainer);
+            
+            toggleBtn.onclick = () => {
+                if (childContainer.style.display === 'none') {
+                    childContainer.style.display = 'block';
+                    toggleBtn.textContent = '▼';
+                } else {
+                    childContainer.style.display = 'none';
+                    toggleBtn.textContent = '▶';
+                }
+            };
+        }
+        
+        parentEl.appendChild(wrapper);
+    }
+		
+		roots.forEach(r => drawNode(container, r, 0));
+	}
+
+	function confirmSlot() {
+		if (!selectedSlotId) { alert("Выберите место"); return; }
+		document.getElementById('installSlotId').value = selectedSlotId;
+		document.getElementById('slotDisplay').value = slotsData.find(n => n.id === selectedSlotId).name;
+		closeSlotModal();
+	}
+</script>
+{% endblock %}

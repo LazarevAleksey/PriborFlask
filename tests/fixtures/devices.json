@@ -1,0 +1,11 @@
+{
+  "devices": [
+    { "id": "dev-1", "type_id": "RIS_V3M", "serial": "776", "year": 2018,
+      "kip_last": "2027-02-06", "state": "Эксплуатация", "slot_id": "speed_ntp_01" },
+    { "id": "dev-2", "type_id": "DIS_ALFA_1M", "serial": "882", "year": 2019,
+      "kip_last": "2026-11-30", "state": "Эксплуатация", "slot_id": "speed_ntp_02" },
+    { "id": "dev-3", "type_id": "FUSE_PB_BK", "serial": "ПР-01", "year": 2024,
+      "kip_last": "2026-06-01", "state": "Эксплуатация", "slot_id": "speed_ntp_02_slot_fuse_1",
+      "props": { "rating_a": 2 } }
+  ]
+}

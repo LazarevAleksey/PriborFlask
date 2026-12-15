@@ -1,0 +1,28 @@
+{
+  "equipment_categories": [
+    { "id": "speedometers", "name": "Скоростемеры", "model": "B" },
+    { "id": "fuses", "name": "Предохранители", "model": "C" }
+  ],
+  "device_types": [
+    { "id": "DIS_ALFA_1M", "name": "ДИС Альфа 1М", "category_id": "speedometers", "model": "B",
+      "allowed_slot_types": ["slot_speed"], "children_types": ["FUSE_PB_BK"], "kip": 12, "rep": 24, "warn": 30 },
+    { "id": "RIS_V3M", "name": "РИС-В3М", "category_id": "speedometers", "model": "B",
+      "allowed_slot_types": ["slot_speed"], "children_types": [], "kip": 12, "rep": 24, "warn": 30 },
+    { "id": "FUSE_PB_BK", "name": "ПБ б/к", "category_id": "fuses", "model": "C",
+      "allowed_slot_types": ["slot_fuse"], "children_types": [], "kip": 120, "rep": 0, "warn": 365,
+      "props_schema": { "rating_a": { "label": "Номинал (А)", "type": "number", "options": [2, 5], "required": true } } }
+  ],
+  "slot_filters": {
+    "zone": {
+      "label": "Зона", "multiple": true,
+      "options": { "park": "Парковая", "down_stp_path": "Зона СТП" }
+    }
+  },
+  "filters": {
+    "devices_slots": {
+      "zone": { "label": "Зона", "multiple": true },
+      "model": { "label": "Модель", "multiple": true },
+      "status": { "label": "Статус", "multiple": true, "options": { "free": "Свободно", "busy": "Занято" } }
+    }
+  }
+}

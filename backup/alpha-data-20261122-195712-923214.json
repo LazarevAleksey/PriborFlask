@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "schema_version": "6.0",
+    "revision": 0,
+    "last_saved_by": "",
+    "last_saved_at": "",
+    "backups_keep": 20,
+    "att_max_mb": 10
+  },
+  "device_types": [
+    {
+      "id": "DIS_ALFA_1M",
+      "name": "Скоростемер ДИС Альфа 1М",
+      "category": "Скоростемер",
+      "kip": 12,
+      "rep": 24,
+      "warn": 30,
+      "unit": "км/ч"
+    },
+    {
+      "id": "RT_02",
+      "name": "Регулятор температуры РТ-02",
+      "category": "Регулятор температуры",
+      "kip": 6,
+      "rep": 12,
+      "warn": 14,
+      "unit": "°C"
+    },
+    {
+      "id": "RT_02M",
+      "name": "Регулятор температуры РТ-02М",
+      "category": "Регулятор температуры",
+      "kip": 6,
+      "rep": 12,
+      "warn": 14,
+      "unit": "°C"
+    },
+    {
+      "id": "RDK_77M",
+      "name": "Регулятор давления РДК-77М",
+      "category": "Регулятор давления",
+      "kip": 12,
+      "rep": 24,
+      "warn": 30,
+      "unit": "кПа"
+    },
+    {
+      "id": "RDE",
+      "name": "Регулятор давления РДЭ",
+      "category": "Регулятор давления",
+      "kip": 12,
+      "rep": 24,
+      "warn": 30,
+      "unit": "кПа"
+    },
+    {
+      "id": "KVB_6",
+      "name": "Коммутатор КВБ-6",
+      "category": "Коммутатор",
+      "kip": 12,
+      "rep": 36,
+      "warn": 30,
+      "unit": "—"
+    }
+  ],
+  "locations": [
+    {
+      "id": "STOCK_UCH",
+      "name": "Запас участка",
+      "kind": "запас_участка",
+      "active": true
+    },
+    {
+      "id": "KIP",
+      "name": "КИП",
+      "kind": "кип",
+      "active": true
+    },
+    {
+      "id": "WRITE_OFF",
+      "name": "Списание",
+      "kind": "списание",
+      "active": true
+    },
+    {
+      "id": "G4_P01",
+      "name": "2 ВТП",
+      "kind": "рабочее",
+      "active": true
+    },
+    {
+      "id": "G4_P02",
+      "name": "2А ВТП",
+      "kind": "рабочее",
+      "active": true
+    },
+    {
+      "id": "G4_P03",
+      "name": "5 СТП",
+      "kind": "рабочее",
+      "active": true
+    },
+    {
+      "id": "G4_P04",
+      "name": "6 СТП",
+      "kind": "рабочее",
+      "active": true
+    }
+  ],
+  "employees": [
+    {
+      "id": "emp-001",
+      "fio": "Саламатин Т.Ю.",
+      "position": "ШНС АРС-4",
+      "active": true
+    },
+    {
+      "id": "emp-002",
+      "fio": "Борисова Е.",
+      "position": "ШН АРС-4",
+      "active": true
+    },
+    {
+      "id": "emp-003",
+      "fio": "Мурадов Э.",
+      "position": "ШН АРС-4",
+      "active": true
+    }
+  ],
+  "devices": [
+    {
+      "id": "dev-1795115590806",
+      "type_id": "DIS_ALFA_1M",
+      "serial": "562",
+      "year": 2001,
+      "kip_last": "2026-11-11",
+      "rep_last": "",
+      "state": "В КИП",
+      "loc": "KIP",
+      "pilot": false,
+      "note": ""
+    },
+    {
+      "id": "dev-1795363407062",
+      "type_id": "RT_02",
+      "serial": "2365",
+      "year": 2026,
+      "kip_last": "",
+      "rep_last": "",
+      "state": "Запас участка",
+      "loc": "STOCK_UCH",
+      "pilot": false,
+      "note": ""
+    },
+    {
+      "id": "dev-1795365233873",
+      "type_id": "DIS_ALFA_1M",
+      "serial": "2569",
+      "year": 2001,
+      "kip_last": "",
+      "rep_last": "",
+      "state": "В КИП",
+      "loc": "KIP",
+      "pilot": false,
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-1795115600499",
+      "ts": "2026-11-19T22:13",
+      "date": "2026-11-19",
+      "kind": "KIP_SEND",
+      "device": "dev-1795115590806",
+      "from": "STOCK_UCH",
+      "to": "KIP",
+      "who": "Иванов И.И.",
+      "comment": ""
+    },
+    {
+      "id": "ev-1795364056515",
+      "ts": "2026-11-22T19:14",
+      "date": "2026-11-22",
+      "kind": "MOVE",
+      "device": "dev-1795363407062",
+      "from": "KIP",
+      "to": "STOCK_UCH",
+      "who": "Саламатин Т.Ю.",
+      "comment": ""
+    }
+  ],
+  "pilot_runs": [],
+  "audit_log": [
+    {
+      "ts": "2026-11-19T22:13",
+      "who": "Иванов И.И.",
+      "entity": "device",
+      "id": "dev-1795115590806",
+      "field": "created",
+      "old": "",
+      "new": "562"
+    },
+    {
+      "ts": "2026-11-19T22:13",
+      "who": "Иванов И.И.",
+      "entity": "device",
+      "id": "dev-1795115590806",
+      "field": "state",
+      "old": "Запас участка",
+      "new": "В КИП"
+    },
+    {
+      "ts": "2026-11-19T22:13",
+      "who": "Иванов И.И.",
+      "entity": "device",
+      "id": "dev-1795115590806",
+      "field": "loc",
+      "old": "STOCK_UCH",
+      "new": "KIP"
+    },
+    {
+      "ts": "2026-11-22T19:03",
+      "who": "Иванов И.И.",
+      "entity": "device",
+      "id": "dev-1795363407062",
+      "field": "created",
+      "old": "",
+      "new": "2365"
+    },
+    {
+      "ts": "2026-11-22T19:14",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795363407062",
+      "field": "state",
+      "old": "В КИП",
+      "new": "Запас участка"
+    },
+    {
+      "ts": "2026-11-22T19:14",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795363407062",
+      "field": "loc",
+      "old": "KIP",
+      "new": "STOCK_UCH"
+    },
+    {
+      "ts": "2026-11-22T19:33",
+      "who": "Саламатин Т.Ю.",
+      "entity": "device",
+      "id": "dev-1795365233873",
+      "field": "created",
+      "old": "",
+      "new": "2569"
+    }
+  ]
+}

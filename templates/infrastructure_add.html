@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Добавить объект</h2>
+  <p class="hint">Для приборов (скоростемер, РТ-02 и т.д.) выберите тип объекта <b>«Гнездо»</b>, а затем укажите тип прибора.</p>
+  
+  <form method="post" action="{{ url_for('infrastructure_add') }}">
+    <div class="row2">
+      <div class="field"><label>Тип объекта</label>
+        <select name="kind">
+          {% for k, n in kind_names.items() %}
+            <option value="{{ k }}" {% if k=='device_slot' %}selected{% endif %}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Наименование (например, «Скоростемер»)</label>
+        <input name="name" required placeholder="Скоростемер или Трансформатор">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field"><label>Родитель (где физически находится)</label>
+        <select name="parent_id">
+          <option value="">— (корень) —</option>
+          {% for o in data.objects %}
+            <option value="{{ o.id }}">{{ o.name }} ({{ kind_names.get(o.kind, o.kind) }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Тип гнезда (только для объектов «Гнездо»)</label>
+        <select name="slot_type_id">
+          {% for st in data.slot_types %}
+            <option value="{{ st.id }}">{{ st.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field"><label>Код</label><input name="code"></div>
+      <div class="field"><label>Кто добавляет</label>
+        <select name="who">
+          {% for e in employees_active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    
+    <div class="field"><label>Примечание</label><textarea name="note"></textarea></div>
+    
+    <button class="btn primary" type="submit">Добавить</button>
+    <a class="btn" href="{{ url_for('infrastructure') }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}
+

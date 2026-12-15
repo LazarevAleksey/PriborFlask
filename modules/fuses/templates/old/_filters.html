@@ -1,0 +1,55 @@
+{% macro render_filters(filters_def, current, options_map) %}
+<div class="filters">
+  {% for key, fdef in filters_def.items() %}
+    <div class="filter-group">
+      <label>{{ fdef.label }}</label>
+      {% if fdef.options %}
+        {# Статичные options #}
+        {% if fdef.multiple %}
+          <select name="{{ key }}" multiple size="4">
+            {% for opt_val, opt_label in fdef.options.items() %}
+              <option value="{{ opt_val }}" {% if opt_val in current.get(key, []) %}selected{% endif %}>
+                {{ opt_label }}
+              </option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <select name="{{ key }}">
+            <option value="">— Все —</option>
+            {% for opt_val, opt_label in fdef.options.items() %}
+              <option value="{{ opt_val }}" {% if opt_val == current.get(key) %}selected{% endif %}>
+                {{ opt_label }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      {% else %}
+        {# Динамические options из данных #}
+        {% set opts = options_map.get(key, []) %}
+        {% if fdef.multiple %}
+          <select name="{{ key }}" multiple size="4">
+            {% for opt in opts %}
+              <option value="{{ opt }}" {% if opt in current.get(key, []) %}selected{% endif %}>
+                {{ opt }}
+              </option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <select name="{{ key }}">
+            <option value="">— Все —</option>
+            {% for opt in opts %}
+              <option value="{{ opt }}" {% if opt == current.get(key) %}selected{% endif %}>
+                {{ opt }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endfor %}
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">Применить</button>
+    <a href="{{ request.path }}" class="btn">Сбросить</a>
+  </div>
+</div>
+{% endmacro %}

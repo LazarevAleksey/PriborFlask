@@ -1,0 +1,17 @@
+{# modules/speedometers/templates/_search_bar.html #}
+{# Форма поиска. Использует: view, current_filters, sort_field, sort_dir, request #}
+
+<form method="get" action="" class="search-bar">
+  <input type="hidden" name="view" value="{{ view }}">
+  {% for k, vals in current_filters.items() %}
+    {% for v in vals %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+  {% endfor %}
+  {% if sort_field %}<input type="hidden" name="sort" value="{{ sort_field }}">{% endif %}
+  {% if sort_dir %}<input type="hidden" name="dir" value="{{ sort_dir }}">{% endif %}
+
+  <input type="text" name="q" placeholder="Поиск по месту, номеру, модели..." value="{{ request.args.get('q', '') }}">
+  <button type="submit">Найти</button>
+  {% if request.args.get('q') %}
+    <a href="{{ request.path }}?view={{ view }}" style="padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 6px; text-decoration: none; color: #4b5563; height: 40px; display: inline-flex; align-items: center;">Сброс</a>
+  {% endif %}
+</form>

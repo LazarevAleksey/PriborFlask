@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="scroll"><table>
+  <thead><tr><th>Когда</th><th>Кто</th><th>Объект</th><th>Поле</th><th>Было</th><th>Стало</th></tr></thead>
+  <tbody>
+  {% for a in rows %}
+    <tr>
+      <td class="small">{{ a.ts.replace('T',' ') }}</td>
+      <td>{{ a.who }}</td>
+      <td>{{ a.entity }} / {{ a.id }}</td>
+      <td>{{ a.field }}</td>
+      <td class="small">{{ a.old or '—' }}</td>
+      <td class="small">{{ a.new or '—' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="small">Изменений нет</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

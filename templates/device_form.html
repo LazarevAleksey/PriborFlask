@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Добавить прибор</h2>
+  <form method="post" action="{{ url_for('device_new') }}">
+    <div class="row2">
+      <div class="field"><label>Тип</label>
+        <select name="type_id">
+          {% for t in refs.device_types %}
+            <option value="{{ t.id }}">{{ t.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Зав. номер *</label><input name="serial" required></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Год выпуска</label><input type="number" name="year" min="1980" max="2100"></div>
+      <div class="field"><label>Состояние</label>
+        <select name="state">
+          <option>Запас участка</option>
+          <option>В КИП</option>
+          <option>Эксплуатация</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Место (если в эксплуатации)</label>
+      <div style="display:flex; gap:10px;">
+        <input type="text" id="slot_id_display" readonly placeholder="Нажмите кнопку выбора" style="flex:1; background:#f0f0f0;">
+        <button type="button" class="btn primary" onclick="openSlotModal()">Выбрать</button>
+      </div>
+      <input type="hidden" name="loc" id="slot_id">
+      <small style="color:#e67e22;">Оставьте пустым, если прибор в запасе или КИП</small>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Дата проверки КИП *</label><input type="date" name="kip_last" required></div>
+      <div class="field"><label>Дата замены</label><input type="date" name="rep_last"></div>
+    </div>
+    
+    <button class="btn primary" type="submit">Добавить</button>
+    <a class="btn" href="{{ url_for('registry') }}">Отмена</a>
+  </form>
+</div>
+
+<!-- Модальное окно выбора слота -->
+<div id="slotModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+  <div style="background:#fff; padding:20px; border-radius:8px; width:600px; max-height:80vh; overflow-y:auto;">
+    <h3>Выберите место</h3>
+    <div id="slotTree" style="max-height: 400px; overflow-y: auto; border: 1px solid #ccc; padding: 10px;">
+        <!-- Дерево -->
+    </div>
+    <div style="margin-top:15px; text-align:right;">
+        <button class="btn primary" onclick="confirmSlot()">Выбрать</button>
+        <button class="btn" onclick="closeSlotModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let slotsData = [];
+let selectedSlotId = null;
+let currentTypeId = "";
+
+function openSlotModal() {
+    const typeId = document.querySelector('select[name="type_id"]').value;
+    currentTypeId = typeId;
+    
+    fetch('/api/free_slots?type_id=' + typeId)
+        .then(res => res.json())
+        .then(data => {
+            slotsData = data;
+            renderTree();
+            document.getElementById('slotModal').style.display = 'flex';
+        });
+}
+
+function closeSlotModal() {
+    document.getElementById('slotModal').style.display = 'none';
+}
+
+function renderTree() {
+    const container = document.getElementById('slotTree');
+    container.innerHTML = '';
+    const roots = slotsData.filter(n => !n.parent_id || !slotsData.find(p => p.id === n.parent_id));
+    
+    function drawNode(parentEl, node, level) {
+        const wrapper = document.createElement('div');
+        wrapper.style.marginLeft = (level * 20) + 'px';
+        const children = slotsData.filter(c => c.parent_id === node.id);
+        const hasChildren = children.length > 0;
+        
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.alignItems = 'center';
+        
+        const toggleBtn = document.createElement('span');
+        toggleBtn.style.width = '20px';
+        toggleBtn.style.cursor = 'pointer';
+        toggleBtn.textContent = hasChildren ? '▼' : '';
+        row.appendChild(toggleBtn);
+        
+        const icon = node.is_occupied ? '🔴' : '🟢';
+        const label = document.createElement('span');
+        label.innerHTML = ` ${icon} <b>${node.name}</b>`;
+        
+        if (node.is_selectable && !node.is_occupied) {
+            label.style.cursor = 'pointer';
+            label.onclick = () => {
+                document.querySelectorAll('#slotTree span').forEach(d => d.style.background = 'transparent');
+                label.style.background = '#d4edda';
+                selectedSlotId = node.id;
+            };
+        } else {
+            label.style.color = '#999';
+        }
+        row.appendChild(label);
+        wrapper.appendChild(row);
+        
+        if (hasChildren) {
+            const childContainer = document.createElement('div');
+            children.forEach(c => drawNode(childContainer, c, level + 1));
+            wrapper.appendChild(childContainer);
+            toggleBtn.onclick = () => {
+                childContainer.style.display = childContainer.style.display === 'none' ? 'block' : 'none';
+            };
+        }
+        parentEl.appendChild(wrapper);
+    }
+    roots.forEach(r => drawNode(container, r, 0));
+}
+
+function confirmSlot() {
+    if (!selectedSlotId) { alert("Выберите место"); return; }
+    document.getElementById('slot_id').value = selectedSlotId;
+    document.getElementById('slot_id_display').value = slotsData.find(n => n.id === selectedSlotId).name;
+    closeSlotModal();
+}
+</script>
+{% endblock %}

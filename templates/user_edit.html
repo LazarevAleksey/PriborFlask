@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Редактировать пользователя: {{ user.fio }}</h2>
+  
+  <!-- <form method="post" action="{{ url_for('users_bp.edit', user_id=user.id) }}"> -->
+  <form method="post" action="{{ url_for('users_bp.edit', user_id=user.id) }}">
+    <div class="row2">
+      <div class="field">
+        <label>Логин (не менять)</label>
+        <input value="{{ user.login }}" disabled style="background:#eee;">
+      </div>
+      <div class="field">
+        <label>Новый пароль (оставьте пустым, чтобы не менять)</label>
+        <input type="password" name="password">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label>ФИО *</label>
+        <input name="fio" value="{{ user.fio }}" required>
+      </div>
+      <div class="field">
+        <label>Предприятие</label>
+        <select name="enterprise">
+          {% for e in refs.enterprises %}
+            <option value="{{ e }}" {% if user.enterprise == e %}selected{% endif %}>{{ e }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label>Участок</label>
+        <select name="department">
+          {% for d in refs.departments %}
+            <option value="{{ d }}" {% if user.department == d %}selected{% endif %}>{{ d }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Должность</label>
+        <select name="position">
+          {% for p in refs.positions %}
+            <option value="{{ p }}" {% if user.position == p %}selected{% endif %}>{{ p }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Роль (Права) *</label>
+      <select name="role">
+        {% for r in refs.roles %}
+          <option value="{{ r.id }}" {% if user.role == r.id %}selected{% endif %}>{{ r.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    
+    <button class="btn primary" type="submit">Сохранить изменения</button>
+    <a class="btn" href="{{ url_for('users_bp.list') }}">Отмена</a>
+  </form>
+</div>
+
+{% endblock %}

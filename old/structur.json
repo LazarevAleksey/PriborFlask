@@ -1,0 +1,709 @@
+{
+  "meta": {
+    "schema_version": "1.1",
+    "description": "Структура создана в редакторе"
+  },
+  "nodes": [
+    {
+      "id": "sw_5",
+      "type": "switch",
+      "name": "Стрелка №5",
+      "props": {
+        "zone": "down",
+        "bunch": 1,
+        "mark": "1/9",
+        "switch_role": "bunch",
+        "connects_sections": [],
+        "control_scheme": "9-ти проводная"
+      }
+    },
+    {
+      "id": "ts_1",
+      "type": "track_section",
+      "name": "103-104АПУ",
+      "props": {
+        "zone": "down_btp_stp",
+        "bunch": null,
+        "has_rc": true,
+        "retarder_id": "ret_1",
+        "speedometer_id": "speed_1"
+      }
+    },
+    {
+      "id": "ts_2",
+      "type": "track_section",
+      "name": "103-104БПУ",
+      "props": {
+        "zone": "down_btp_stp",
+        "bunch": "null",
+        "has_rc": true,
+        "rc_type": "true",
+        "retarder_id": "ret_2",
+        "speedometer_id": "speed_2"
+      }
+    },
+    {
+      "id": "ts_3",
+      "type": "track_section",
+      "name": "107-108ВПУ",
+      "props": {
+        "zone": "down",
+        "bunch": "1-й",
+        "has_rc": true,
+        "rc_type": "",
+        "retarder_id": "ret_3",
+        "speedometer_id": "speed_3"
+      }
+    },
+    {
+      "id": "ts_4",
+      "type": "track_section",
+      "name": "107-108ГПУ",
+      "props": {
+        "zone": "down",
+        "bunch": "1-й",
+        "has_rc": true,
+        "rc_type": "",
+        "retarder_id": "ret_4",
+        "speedometer_id": "speed_4"
+      }
+    },
+    {
+      "id": "ret_1",
+      "type": "retarder",
+      "name": "2А ВТП",
+      "props": {
+        "parent_id": "ts_1",
+        "retarder_type": "ВУПЗ",
+        "height": "900",
+        "length": 3,
+        "has_pk": true
+      }
+    },
+    {
+      "id": "ret_2",
+      "type": "retarder",
+      "name": "2 ВТП",
+      "props": {
+        "parent_id": "ts_2",
+        "retarder_type": "КНЗ",
+        "height": "900",
+        "length": 3,
+        "has_pk": true
+      }
+    },
+    {
+      "id": "ret_3",
+      "type": "retarder",
+      "name": "5СТП",
+      "props": {
+        "parent_id": "ts_3",
+        "retarder_type": "КНЗ",
+        "height": "900",
+        "length": 3,
+        "has_pk": true
+      }
+    },
+    {
+      "id": "ret_4",
+      "type": "retarder",
+      "name": "6СТП",
+      "props": {
+        "parent_id": "ts_4",
+        "retarder_type": "КНЗ",
+        "height": "900",
+        "length": 3,
+        "has_pk": true
+      }
+    },
+    {
+      "id": "ts_5",
+      "type": "track_section",
+      "name": "107-113ГПУ",
+      "props": {
+        "zone": "down",
+        "bunch": "2-й",
+        "has_rc": true,
+        "rc_type": "",
+        "boundary_start": "",
+        "boundary_end": "",
+        "retarder_id": "ret_5",
+        "signal_id": "",
+        "speedometer_id": "speed_5"
+      }
+    },
+    {
+      "id": "ret_5",
+      "type": "retarder",
+      "name": "8СТП",
+      "props": {
+        "parent_id": "ts_5",
+        "retarder_type": "КНЗ",
+        "height": "1130",
+        "length": "3",
+        "has_pk": true,
+        "vupz_id": ""
+      }
+    },
+    {
+      "id": "ts_6",
+      "type": "track_section",
+      "name": "107-113 ВПУ",
+      "props": {
+        "zone": "down_stp_path",
+        "bunch": "2-й",
+        "has_rc": true,
+        "rc_type": "",
+        "boundary_start": "",
+        "boundary_end": "",
+        "retarder_id": "",
+        "signal_id": "",
+        "speedometer_id": "speed_6"
+      }
+    },
+    {
+      "id": "ts_7",
+      "type": "track_section",
+      "name": "120-138ГПУ",
+      "props": {
+        "zone": "down_stp_path",
+        "bunch": "5-й",
+        "has_rc": true,
+        "rc_type": "",
+        "boundary_start": "",
+        "boundary_end": "",
+        "retarder_id": "",
+        "signal_id": "",
+        "speedometer_id": "speed_7"
+      }
+    },
+    {
+      "id": "speed_ntp_01",
+      "type": "slot_speed",
+      "name": "ДИС 1НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 1,
+        "track": 1
+      }
+    },
+    {
+      "id": "speed_ntp_02",
+      "type": "slot_speed",
+      "name": "ДИС 2НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 1,
+        "track": 2
+      }
+    },
+    {
+      "id": "speed_ntp_03",
+      "type": "slot_speed",
+      "name": "ДИС 3НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 1,
+        "track": 3
+      }
+    },
+    {
+      "id": "speed_ntp_04",
+      "type": "slot_speed",
+      "name": "ДИС 4НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 1,
+        "track": 4
+      }
+    },
+    {
+      "id": "speed_ntp_05",
+      "type": "slot_speed",
+      "name": "ДИС 5НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 1,
+        "track": 5
+      }
+    },
+    {
+      "id": "speed_ntp_06",
+      "type": "slot_speed",
+      "name": "ДИС 6НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 1,
+        "track": 6
+      }
+    },
+    {
+      "id": "speed_ntp_07",
+      "type": "slot_speed",
+      "name": "ДИС 7НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 2,
+        "track": 7
+      }
+    },
+    {
+      "id": "speed_ntp_08",
+      "type": "slot_speed",
+      "name": "ДИС 8НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 2,
+        "track": 8
+      }
+    },
+    {
+      "id": "speed_ntp_09",
+      "type": "slot_speed",
+      "name": "ДИС 9НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 2,
+        "track": 9
+      }
+    },
+    {
+      "id": "speed_ntp_10",
+      "type": "slot_speed",
+      "name": "ДИС 10НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 2,
+        "track": 10
+      }
+    },
+    {
+      "id": "speed_ntp_11",
+      "type": "slot_speed",
+      "name": "ДИС 11НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 2,
+        "track": 11
+      }
+    },
+    {
+      "id": "speed_ntp_12",
+      "type": "slot_speed",
+      "name": "ДИС 12НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 2,
+        "track": 12
+      }
+    },
+    {
+      "id": "speed_ntp_13",
+      "type": "slot_speed",
+      "name": "ДИС 13НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 2,
+        "track": 13
+      }
+    },
+    {
+      "id": "speed_ntp_14",
+      "type": "slot_speed",
+      "name": "ДИС 14НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 3,
+        "track": 14
+      }
+    },
+    {
+      "id": "speed_ntp_15",
+      "type": "slot_speed",
+      "name": "ДИС 15НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 3,
+        "track": 15
+      }
+    },
+    {
+      "id": "speed_ntp_16",
+      "type": "slot_speed",
+      "name": "ДИС 16НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 3,
+        "track": 16
+      }
+    },
+    {
+      "id": "speed_ntp_17",
+      "type": "slot_speed",
+      "name": "ДИС 17НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 3,
+        "track": 17
+      }
+    },
+    {
+      "id": "speed_ntp_18",
+      "type": "slot_speed",
+      "name": "ДИС 18НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 3,
+        "track": 18
+      }
+    },
+    {
+      "id": "speed_ntp_19",
+      "type": "slot_speed",
+      "name": "ДИС 19НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 3,
+        "track": 19
+      }
+    },
+    {
+      "id": "speed_ntp_20",
+      "type": "slot_speed",
+      "name": "ДИС 20НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 3,
+        "track": 20
+      }
+    },
+    {
+      "id": "speed_ntp_21",
+      "type": "slot_speed",
+      "name": "ДИС 21НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 4,
+        "track": 21
+      }
+    },
+    {
+      "id": "speed_ntp_22",
+      "type": "slot_speed",
+      "name": "ДИС 22НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 4,
+        "track": 22
+      }
+    },
+    {
+      "id": "speed_ntp_23",
+      "type": "slot_speed",
+      "name": "ДИС 23НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 4,
+        "track": 23
+      }
+    },
+    {
+      "id": "speed_ntp_24",
+      "type": "slot_speed",
+      "name": "ДИС 24НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 4,
+        "track": 24
+      }
+    },
+    {
+      "id": "speed_ntp_25",
+      "type": "slot_speed",
+      "name": "ДИС 25НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 4,
+        "track": 25
+      }
+    },
+    {
+      "id": "speed_ntp_26",
+      "type": "slot_speed",
+      "name": "ДИС 26НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 4,
+        "track": 26
+      }
+    },
+    {
+      "id": "speed_ntp_27",
+      "type": "slot_speed",
+      "name": "ДИС 27НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 4,
+        "track": 27
+      }
+    },
+    {
+      "id": "speed_ntp_28",
+      "type": "slot_speed",
+      "name": "ДИС 28НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 4,
+        "track": 28
+      }
+    },
+    {
+      "id": "speed_ntp_29",
+      "type": "slot_speed",
+      "name": "ДИС 29НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 5,
+        "track": 29
+      }
+    },
+    {
+      "id": "speed_ntp_30",
+      "type": "slot_speed",
+      "name": "ДИС 30НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch":5,
+        "track": 30
+      }
+    },
+    {
+      "id": "speed_ntp_31",
+      "type": "slot_speed",
+      "name": "ДИС 31НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 5,
+        "track": 31
+      }
+    },
+    {
+      "id": "speed_ntp_32",
+      "type": "slot_speed",
+      "name": "ДИС 32НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 5,
+        "track": 32
+      }
+    },
+    {
+      "id": "speed_ntp_33",
+      "type": "slot_speed",
+      "name": "ДИС 33НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 5,
+        "track": 33
+      }
+    },
+    {
+      "id": "speed_ntp_34",
+      "type": "slot_speed",
+      "name": "ДИС 34НТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "park",
+        "bunch": 5,
+        "track": 34
+      }
+    },
+    {
+      "id": "speed_vtp_2",
+      "type": "slot_speed",
+      "name": "ДИС 2ВТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_btp_stp",
+        "bunch": null,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_vtp_2a",
+      "type": "slot_speed",
+      "name": "ДИС 2А ВТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_btp_stp",
+        "bunch": null,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_05",
+      "type": "slot_speed",
+      "name": "ДИС 5СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 1,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_06",
+      "type": "slot_speed",
+      "name": "ДИС 6СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 1,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_07",
+      "type": "slot_speed",
+      "name": "ДИС 7СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 2,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_08",
+      "type": "slot_speed",
+      "name": "ДИС 8СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 2,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_09",
+      "type": "slot_speed",
+      "name": "ДИС 9СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 3,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_10",
+      "type": "slot_speed",
+      "name": "ДИС 10СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 3,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_11",
+      "type": "slot_speed",
+      "name": "ДИС 11СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 4,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_12",
+      "type": "slot_speed",
+      "name": "ДИС 12СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 4,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_13",
+      "type": "slot_speed",
+      "name": "ДИС 13СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 5,
+        "track": null
+      }
+    },
+    {
+      "id": "speed_stp_14",
+      "type": "slot_speed",
+      "name": "ДИС 14СТП",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "down_stp_path",
+        "bunch": 5,
+        "track": null
+      }
+    },
+    {
+      "id": "slot_stock_1",
+      "type": "slot_speed",
+      "name": "Запас участка 1",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "stock",
+        "bunch": null,
+        "track": null
+      }
+    },
+    {
+      "id": "slot_stock_2",
+      "type": "slot_speed",
+      "name": "Запас участка 2",
+      "props": {
+        "equipment_type": "Скоростемер",
+        "zone": "stock",
+        "bunch": null,
+        "track": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Списать прибор: {{ dev.serial }}</h2>
+  <form method="post" action="{{ url_for('writeoff', dev_id=dev.id) }}">
+    <div class="field"><label>Дата</label><input type="date" name="date" value="{{ today }}"></div>
+    <div class="field"><label>Причина</label><textarea name="reason"></textarea></div>
+    <button class="btn danger" type="submit">Списать</button>
+    <a class="btn" href="{{ url_for('registry') }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

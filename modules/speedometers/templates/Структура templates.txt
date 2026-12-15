@@ -1,0 +1,10 @@
+modules/speedometers/templates/
+├── speedometers_slots.html       # каркас: page-header, segmented, search, include партиалов
+├── _filters.html                 # макрос render_filters (уже есть)
+├── _table.html                   # таблица (desktop): thead + tbody
+├── _mobile_cards.html            # мобильные карточки
+├── _modals_verify.html           # обе модалки + JS (сверка + расхождения)
+├── _search_bar.html              # форма поиска
+├── _segmented.html               # переключатель Дерево/Плоская
+├── speedometers_pending.html     # страница pending (уже есть)
+└── speedometers_verify.html      # страница-заглушка (можно удалить)

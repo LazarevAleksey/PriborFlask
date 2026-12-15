@@ -1,0 +1,452 @@
+{
+  "enterprises": [
+    "ШЧ-6",
+    "ШЧ-7",
+    "ШЧ-10",
+    "ШЧ-14"
+  ],
+  "departments": [
+    "АРС-4",
+    "КИП АРС",
+    "КИП СЦБ",
+    "ГАЦ-4"
+  ],
+  "positions": [
+    "ШНС",
+    "ШН",
+    "ШЦМ",
+    "ШЧМГ",
+    "ШЧЗ"
+  ],
+  "roles": [
+    {
+      "id": "operation",
+      "name": "Эксплуатация"
+    },
+    {
+      "id": "kip",
+      "name": "КИП"
+    },
+    {
+      "id": "admin",
+      "name": "Администратор"
+    },
+    {
+      "id": "pto",
+      "name": "Инженер ПТО"
+    }
+  ],
+  "equipment_categories": [
+    {
+      "id": "retarders",
+      "name": "Замедлители",
+      "model": "C",
+      "parent_id": null
+    },
+    {
+      "id": "speedometers",
+      "name": "Скоростемеры",
+      "model": "B",
+      "parent_id": null
+    },
+    {
+      "id": "vz_control",
+      "name": "Управляющая аппаратура ВЗ",
+      "model": "A",
+      "parent_id": null
+    },
+    {
+      "id": "kzp",
+      "name": "КЗП",
+      "model": "B",
+      "parent_id": null
+    },
+    {
+      "id": "rts",
+      "name": "Рельсовые цепи",
+      "model": "B",
+      "parent_id": null
+    },
+    {
+      "id": "rtds",
+      "name": "РТДС",
+      "model": "B",
+      "parent_id": null
+    },
+    {
+      "id": "weighing",
+      "name": "Весомеры",
+      "model": "C",
+      "parent_id": null
+    },
+    {
+      "id": "fuses",
+      "name": "Предохранители",
+      "model": "C",
+      "parent_id": "devices_and_equipment"
+    }
+  ],
+  "slot_types": {
+    "slot_speed": {
+      "name": "Гнездо скоростемера",
+      "props_schema": {}
+    },
+    "slot_mufta": {
+      "name": "Муфта/стакан",
+      "props_schema": {
+        "container_kind": {
+          "label": "Тип контейнера",
+          "type": "enum",
+          "options": {
+            "mufta": "Муфта",
+            "stakan": "Стакан"
+          },
+          "required": true
+        }
+      }
+    },
+    "slot_fuse": {
+      "name": "Гнездо предохранителя",
+      "props_schema": {}
+    },
+    "slot_mufta_fuse": {
+      "name": "Гнездо предохранителя в муфте",
+      "props_schema": {}
+    },
+    "slot_stock": {
+      "name": "Место запаса участка",
+      "props_schema": {}
+    }
+  },
+  "device_types": [
+    {
+      "id": "DIS_ALFA_1M",
+      "name": "ДИС Альфа 1М",
+      "category_id": "speedometers",
+      "model": "B",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_speed"
+      ],
+      "children_types": [
+        "FUSE_PB_BK"
+      ],
+      "kip": 12,
+      "rep": 24,
+      "warn": 30
+    },
+    {
+      "id": "RIS_V3M",
+      "name": "РИС-В3М",
+      "category_id": "speedometers",
+      "model": "B",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_speed"
+      ],
+      "children_types": [],
+      "kip": 12,
+      "rep": 24,
+      "warn": 30
+    },
+    {
+      "id": "RETARDER_KNZ",
+      "name": "КНЗ-3ПК",
+      "category_id": "retarders",
+      "model": "C",
+      "is_container": false,
+      "allowed_slot_types": [
+        "retarder"
+      ],
+      "children_types": [],
+      "kip": 12,
+      "rep": 24,
+      "warn": 30
+    },
+    {
+      "id": "FUSE_PN_BK",
+      "name": "ПН б/к",
+      "category_id": "fuses",
+      "model": "C",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_fuse",
+        "slot_mufta_fuse"
+      ],
+      "children_types": [],
+      "kip": 120,
+      "rep": 0,
+      "warn": 30,
+      "props_schema": {
+        "rating_a": {
+          "label": "Номинал (А)",
+          "type": "number",
+          "options": [
+            0.3,
+            0.5,
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            15
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "FUSE_PN_K",
+      "name": "ПН с/к",
+      "category_id": "fuses",
+      "model": "C",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_fuse",
+        "slot_mufta_fuse"
+      ],
+      "children_types": [],
+      "kip": 120,
+      "rep": 0,
+      "warn": 30,
+      "props_schema": {
+        "rating_a": {
+          "label": "Номинал (А)",
+          "type": "number",
+          "options": [
+            0.3,
+            0.5,
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            15
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "FUSE_PB_BK",
+      "name": "ПБ б/к",
+      "category_id": "fuses",
+      "model": "C",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_fuse",
+        "slot_mufta_fuse"
+      ],
+      "children_types": [],
+      "kip": 120,
+      "rep": 0,
+      "warn": 30,
+      "props_schema": {
+        "rating_a": {
+          "label": "Номинал (А)",
+          "type": "number",
+          "options": [
+            0.3,
+            0.5,
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            15
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "FUSE_PB_K",
+      "name": "ПБ с/к",
+      "category_id": "fuses",
+      "model": "C",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_fuse",
+        "slot_mufta_fuse"
+      ],
+      "children_types": [],
+      "kip": 120,
+      "rep": 0,
+      "warn": 30,
+      "props_schema": {
+        "rating_a": {
+          "label": "Номинал (А)",
+          "type": "number",
+          "options": [
+            0.3,
+            0.5,
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            15
+          ],
+          "required": true
+        }
+      }
+    },
+    {
+      "id": "RT_02",
+      "name": "РТ-02М",
+      "category_id": "vz_control",
+      "model": "A",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_rt"
+      ],
+      "children_types": [],
+      "kip": 12,
+      "rep": 24,
+      "warn": 30
+    },
+    {
+      "id": "RDK_77M",
+      "name": "РДК-77М",
+      "category_id": "vz_control",
+      "model": "A",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_rdk"
+      ],
+      "children_types": [],
+      "kip": 12,
+      "rep": 24,
+      "warn": 30
+    },
+    {
+      "id": "VUPZ_05M",
+      "name": "ВУПЗ-05М",
+      "category_id": "vz_control",
+      "model": "A",
+      "is_container": false,
+      "allowed_slot_types": [
+        "slot_vupz"
+      ],
+      "children_types": [
+        "BUK",
+        "COMM_BOX",
+        "VALVE_BLOCK",
+        "RDK_77M",
+        "RT_02"
+      ],
+      "kip": 12,
+      "rep": 24,
+      "warn": 30
+    }
+  ],
+  "slot_filters": {
+    "zone": {
+      "label": "Зона",
+      "multiple": true,
+      "options": {
+        "stock": "Запас участка",
+        "push": "Надвижная",
+        "speed": "Скоростной уклон",
+        "down_btp_stp": "Зона ВТП",
+        "down_stp_path": "Зона СТП",
+        "park": "Парковая"
+      }
+    },
+    "bunch": {
+      "label": "Пучок",
+      "multiple": true,
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "track": {
+      "label": "Путь",
+      "multiple": true
+    },
+    "installation_type": {
+      "label": "Место установки",
+      "multiple": false,
+      "options": [
+        "kzp_cabinet",
+        "speedometer_circuit"
+      ]
+    }
+  },
+  "filters": {
+    "devices_slots": {
+      "zone": {
+        "label": "Зона",
+        "multiple": true,
+        "source": "slot.props.zone"
+      },
+      "bunch": {
+        "label": "Пучок",
+        "multiple": true,
+        "source": "slot.props.bunch"
+      },
+      "track": {
+        "label": "Путь",
+        "multiple": true,
+        "source": "slot.props.track"
+      },
+      "model": {
+        "label": "Модель",
+        "multiple": true,
+        "source": "device.type_id",
+        "source_names": "device_types.name"
+      },
+      "status": {
+        "label": "Статус",
+        "multiple": true,
+        "options": {
+          "free": "Свободно",
+          "busy": "Занято"
+        }
+      },
+      "kip": {
+        "label": "КИП",
+        "multiple": true,
+        "options": {
+          "ok": "В норме",
+          "warn": "Скоро",
+          "overdue": "Просрочено"
+        }
+      }
+    },
+    "registry_fuses": {
+      "zone": {
+        "label": "Зона",
+        "multiple": true
+      },
+      "form": {
+        "label": "Конструктив",
+        "multiple": true
+      },
+      "rating": {
+        "label": "Номинал",
+        "multiple": true
+      },
+      "control": {
+        "label": "Контроль",
+        "multiple": true
+      },
+      "state": {
+        "label": "Статус",
+        "multiple": true
+      },
+      "device": {
+        "label": "Устройство",
+        "multiple": true
+      }
+    }
+  }
+}

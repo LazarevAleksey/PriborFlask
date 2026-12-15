@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card"><h2>Типы приборов</h2>
+  <table><thead><tr><th>Код</th><th>Наименование</th><th>Категория</th><th>КИП, мес.</th><th>Замена, мес.</th><th>warn, дн.</th></tr></thead>
+  <tbody>
+    {% for t in data.device_types %}
+      <tr><td>{{ t.id }}</td><td>{{ t.name }}</td><td>{{ t.category }}</td>
+        <td class="c">{{ t.kip }}</td><td class="c">{{ t.rep }}</td><td class="c">{{ t.warn }}</td></tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+
+<div class="card"><h2>Места установки</h2>
+  <table><thead><tr><th>Код</th><th>Название</th><th>Вид</th><th>Активно</th></tr></thead>
+  <tbody>
+    {% for l in data.locations %}
+      <tr><td>{{ l.id }}</td><td>{{ l.name }}</td><td>{{ l.kind }}</td><td class="c">{{ 'да' if l.active else 'нет' }}</td></tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+
+<div class="card"><h2>Сотрудники участка</h2>
+  <table><thead><tr><th>ФИО</th><th>Должность</th><th>Активен</th></tr></thead>
+  <tbody>
+    {% for e in data.employees %}
+      <tr><td>{{ e.fio }}</td><td>{{ e.position }}</td><td class="c">{{ 'да' if e.active else 'нет' }}</td></tr>
+    {% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

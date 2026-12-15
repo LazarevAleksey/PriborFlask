@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('speedometers.static', filename='speedometers.css') }}">
+
+<script src="{{ url_for('speedometers.static', filename='speedometers.js') }}"></script>
+
+<div class="page-header">
+  <div>
+    <a class="back" href="/">← На главную</a>
+    <h1 class="page-title">Устройства → Скоростемеры</h1>
+    <div class="page-subtitle">Все физические места типа «Скоростемер» на горке + запас участка. Всего строк: {{ total_count }}</div>
+  </div>
+</div>
+
+{% set query_parts = [] %}
+{% for k, vals in current_filters.items() %}
+  {% for v in vals %}{% set _ = query_parts.append(k ~ '=' ~ v) %}{% endfor %}
+{% endfor %}
+{% if sort_field %}{% set _ = query_parts.append('sort=' ~ sort_field) %}{% endif %}
+{% if sort_dir %}{% set _ = query_parts.append('dir=' ~ sort_dir) %}{% endif %}
+{% if request.args.get('q') %}{% set _ = query_parts.append('q=' ~ request.args.get('q')) %}{% endif %}
+{% set filter_str = ('&' ~ query_parts|join('&')) if query_parts else '' %}
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ -->
+{% include "_segmented.html" %}
+
+<!-- ПАНЕЛЬ ПОИСКА -->
+{% include "_search_bar.html" %}
+
+<!-- ПАНЕЛЬ ФИЛЬТРА -->
+{% from "_filters.html" import render_filters %}
+
+
+{% macro sort_header(label, field, current_sort, current_dir, base_url) %}
+  {# Формируем URL: сохраняем view, фильтры, поиск; убираем старые sort и dir #}
+  {% set url = base_url ~ '&sort=' ~ field ~ '&dir=' %}
+  {% if current_sort == field %}
+    {% if current_dir == 'asc' %}
+      {# Сейчас ASC -> следующий клик DESC #}
+      <a href="{{ url }}desc" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+        {{ label }} <span style="font-size: 10px;">▲</span>
+      </a>
+    {% elif current_dir == 'desc' %}
+      {# Сейчас DESC -> следующий клик сброс (без sort) #}
+      <a href="{{ base_url }}" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+        {{ label }} <span style="font-size: 10px;">▼</span>
+      </a>
+    {% else %}
+      {# Нет сортировки -> ASC #}
+      <a href="{{ url }}asc" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+        {{ label }} <span style="font-size: 10px; opacity: 0.3;">▲▼</span>
+      </a>
+    {% endif %}
+  {% else %}
+    {# Другое поле — при клике будет ASC #}
+    <a href="{{ url }}asc" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+      {{ label }} <span style="font-size: 10px; opacity: 0.3;">▲▼</span>
+    </a>
+  {% endif %}
+{% endmacro %}
+
+<form method="get" action="">
+  <input type="hidden" name="view" value="{{ view }}"> <!-- ВОТ ЭТА СТРОКА -->
+  {{ render_filters(filters_def, current_filters, filter_options) }}
+</form>
+
+{# Формируем базовый URL для сортировки (включая view и фильтры) #}
+{% set base_url = '?view=' ~ view ~ filter_str %}
+
+<!-- ===== Основная таблица ===== -->
+{% include "_table.html" %}
+
+<!-- ===== МОБИЛЬНЫЕ КАРТОЧКИ ===== -->
+{% include "_mobile_cards.html" %}
+
+<!-- МОДАЛКА СВЕРКИ -->
+{% include "_modals_verify.html" %}
+{% endblock %}

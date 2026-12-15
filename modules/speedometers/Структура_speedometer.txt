@@ -1,0 +1,13 @@
+modules/speedometers/
+├── __init__.py          # Blueprint
+├── routes.py            # только @route, тонкие функции (вызов service)
+├── service.py           # сборка строк, фильтры, сортировка, поиск, КИП
+├── verify.py            # сверка (verify_ok, mismatch, not_found, pending)
+├── data.py              # загрузка/сохранение (обёртка над storage)
+└── templates/
+    ├── speedometers_slots.html   # HTML (только)
+    ├── _filters.html             # макрос (только HTML)
+    ├── _modals.html              # модалки сверки (вынести из slots.html)
+    ├── _mobile_cards.html        # мобильные карточки
+    ├── speedometers_pending.html
+    └── static/ (или в /static)   # CSS/JS

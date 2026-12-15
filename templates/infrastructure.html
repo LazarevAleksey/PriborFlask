@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% macro render_node(o, data, level) %}
+  {% set children = data.objects | selectattr('parent_id', 'equalto', o.id) | list %}
+  <tr>
+    <td style="padding-left: {{ level * 18 }}px">
+      {% if level > 0 %}└─ {% endif %}
+      <b>{{ o.name }}</b>
+      <span class="hint">({{ kind_names.get(o.kind, o.kind) }})</span>
+    </td>
+    <td>{{ o.code or '—' }}</td>
+    <td>{{ o.note or '—' }}</td>
+  </tr>
+  {% for c in children %}
+    {{ render_node(c, data, level + 1) }}
+  {% endfor %}
+{% endmacro %}
+
+<div class="toolbar">
+  <a class="btn primary" href="{{ url_for('infrastructure_add') }}">+ Добавить объект</a>
+</div>
+
+<div class="scroll">
+<table>
+  <thead>
+    <tr>
+      <th>Наименование</th>
+      <th>Код</th>
+      <th>Примечание</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in data.get('objects', []) if not o.parent_id %}
+      {{ render_node(o, data, 0) }}
+	{% else %}
+      <tr><td colspan="3" class="small">Объектов нет</td></tr>
+    {% endfor %}
+    <!-- {% for o in data.objects if not o.parent_id %} -->
+      <!-- {{ render_node(o, data, 0) }} -->
+    <!-- {% else %} -->
+      <!-- <tr><td colspan="3" class="small">Объектов нет</td></tr> -->
+    <!-- {% endfor %} -->
+  </tbody>
+</table>
+</div>
+
+{% endblock %}

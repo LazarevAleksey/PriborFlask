@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="toolbar">
+  <form method="get" action="{{ url_for('devices_slots') }}" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+    {% for key, cfg in slot_filters.items() %}
+      <label style="font-size:13px;">{{ cfg.label }}:
+        <select name="{{ key }}" onchange="this.form.submit()">
+          <option value="">Все</option>
+          {% for opt in filter_options[key] %}
+            <option value="{{ opt }}" {% if current_filters.get(key) == opt|string %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    {% endfor %}
+    <button class="btn primary" type="submit">Применить</button>
+    <a class="btn" href="{{ url_for('devices_slots') }}">Сбросить</a>
+  </form>
+</div>
+
+<div class="scroll">
+<table>
+  <thead>
+    <tr>
+      <th>Зона</th>
+      <th>Место (Слот)</th>
+      <th>Тип оборудования</th>
+      <th>Модель</th>
+      <th class="c">Статус</th>
+      <th>Зав. №</th>
+      <th>Проверка КИП</th>
+      <th class="c">Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for item in slots %}
+    {% set s = item.slot %}
+    {% set d = item.device %}
+    {% set t = item.device_type %}
+    <tr class="{% if item.status == 'occupied' %}row-ok{% elif item.status == 'kip' %}row-kip{% else %}row-stock{% endif %}">
+      <td>{{ s.props.zone or '—' }}</td>
+      <td>{{ s.name }} ({{ s.id }})</td>
+      <td>{{ t.category if t else s.props.equipment_type or '—' }}</td>
+      <td>{{ t.name if t else '—' }}</td>
+      <td class="c">
+        {% if item.status == 'free' %}
+          <span class="badge b-ok">🟢 Свободно</span>
+        {% elif item.status == 'occupied' %}
+          <span class="badge b-bad">🔴 Занято</span>
+        {% else %}
+          <span class="badge b-warn">🟡 В КИП</span>
+        {% endif %}
+      </td>
+      <td>{{ d.serial if d else '—' }}</td>
+      <td>{{ d.kip_last if d else '—' }}</td>
+      <td class="c">
+        {% if item.status == 'free' and session.get('role') in ['operation', 'admin'] %}
+          <button class="btn primary" onclick="installOnSlot('{{ s.id }}')">Установить</button>
+        {% elif d %}
+          <a class="btn" href="{{ url_for('registry') }}">Открыть</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="small">Слотов не найдено</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<!-- Модалка установки (заглушка, потом свяжем) -->
+<div id="installModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+  <div style="background:#fff; padding:20px; border-radius:8px; width:400px;">
+    <h3>Установка на слот</h3>
+    <p>Выберите прибор из запаса (функционал в разработке).</p>
+    <button class="btn" onclick="document.getElementById('installModal').style.display='none'">Закрыть</button>
+  </div>
+</div>
+
+<script>
+function installOnSlot(slotId) {
+    // Пока просто показываем заглушку
+    alert("Установка на слот " + slotId + " (функционал в разработке)");
+    // В будущем здесь будет модалка выбора прибора из запаса
+}
+</script>
+{% endblock %}

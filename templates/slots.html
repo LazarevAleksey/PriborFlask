@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <form method="get" action="{{ url_for('devices_slots') }}" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start">
+    {% for key, cfg in slot_filters.items() %}
+      <div style="display:flex; flex-direction:column; font-size:13px;">
+        <label>{{ cfg.label }}:</label>
+        <select name="{{ key }}" multiple size="5" 
+                style="min-width:150px; padding:4px; border:1px solid #ccc; border-radius:4px;"
+                {% if cfg.get('multiple') %}class="multi-select"{% endif %}>
+          
+          {% if key == 'zone' %}
+            {% for code, label in filter_options[key].items() %}
+              <option value="{{ code }}" {% if code in current_filters.get(key, []) %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          {% else %}
+            {% for opt in filter_options[key] %}
+              <option value="{{ opt }}" {% if opt|string in current_filters.get(key, []) %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          {% endif %}
+          
+        </select>
+      </div>
+    {% endfor %}
+    
+    <div style="display:flex; gap:8px; align-items:flex-end; margin-top: 20px;">
+        <button class="btn primary" type="submit">Применить</button>
+        <a class="btn" href="{{ url_for('devices_slots') }}">Сбросить</a>
+    </div>
+  </form>
+</div>
+
+<script>
+// Простой скрипт, чтобы обычный multiple-select работал без зажатия Ctrl
+document.querySelectorAll('select.multi-select').forEach(sel => {
+    sel.addEventListener('mousedown', function(e) {
+        if (e.target.tagName === 'OPTION') {
+            e.preventDefault(); // Останавливаем стандартное поведение
+            e.target.selected = !e.target.selected; // Переключаем выделение
+            // Триггерим change, чтобы форма поняла, что что-то изменилось (если нужно)
+            sel.dispatchEvent(new Event('change'));
+        }
+    });
+});
+</script>
+
+<div class="scroll">
+<table>
+  <thead>
+    <tr>
+      <th>Зона</th>
+      <th>Место (Слот)</th>
+      <th>Тип оборудования</th>
+      <th>Модель</th>
+      <th class="c">Статус</th>
+      <th>Зав. №</th>
+      <th>Проверка КИП</th>
+      <th class="c">Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for item in slots %}
+    {% set s = item.slot %}
+    {% set d = item.device %}
+    {% set t = item.device_type %}
+    <tr class="{% if item.status == 'occupied' %}row-ok{% elif item.status == 'kip' %}row-kip{% else %}row-stock{% endif %}">
+      <td>
+        {# Переводим код зоны в русское название #}
+        {{ zone_labels.get(s.props.zone, s.props.zone) or '—' }}
+      </td>
+      <td>{{ s.name }} ({{ s.id }})</td>
+      <td>{{ t.category if t else s.props.equipment_type or '—' }}</td>
+      <td>{{ t.name if t else '—' }}</td>
+      <td class="c">
+        {% if item.status == 'free' %}
+          <span class="badge b-ok">🟢 Свободно</span>
+        {% elif item.status == 'occupied' %}
+          <span class="badge b-bad">🔴 Занято</span>
+        {% else %}
+          <span class="badge b-warn">🟡 В КИП</span>
+        {% endif %}
+      </td>
+      <td>{{ d.serial if d else '—' }}</td>
+      <td>{{ d.kip_last if d else '—' }}</td>
+      <td class="c">
+        {% if item.status == 'free' and session.get('role') in ['operation', 'admin'] %}
+          <button class="btn primary" onclick="installOnSlot('{{ s.id }}', '{{ s.type }}')">Установить</button>
+        {% elif d %}
+          <a class="btn" href="{{ url_for('registry') }}">Открыть</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="small">Слотов не найдено</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<script>
+function installOnSlot(slotId, slotType) {
+    // В будущем здесь будет открываться модалка выбора прибора из запаса
+    // с фильтром по allowed_slot_types (мы передаем slotType)
+    alert("Установка на слот " + slotId + " (тип слота: " + slotType + "). Функционал в разработке.");
+}
+</script>
+{% endblock %}

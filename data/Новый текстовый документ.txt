@@ -1,0 +1,44 @@
+	"registry_fuses": {
+      "zone": {
+        "label": "Зона",
+        "multiple": true,
+        "source": "ancestor.props.zone"
+      },
+      "form": {
+        "label": "Конструктив",
+        "multiple": true,
+        "source": "device.type_id",
+        "map": {
+          "FUSE_PN_BK": "ПН",
+          "FUSE_PN_K": "ПН",
+          "FUSE_PB_BK": "ПБ",
+          "FUSE_PB_K": "ПБ"
+        }
+      },
+      "rating": {
+        "label": "Номинал",
+        "multiple": true,
+        "source": "device.props.rating_a"
+      },
+      "control": {
+        "label": "Контроль",
+        "multiple": true,
+        "source": "device.type_id",
+        "map": {
+          "FUSE_PN_BK": "без",
+          "FUSE_PB_BK": "без",
+          "FUSE_PN_K": "с",
+          "FUSE_PB_K": "с"
+        }
+      },
+      "state": {
+        "label": "Статус",
+        "multiple": true,
+        "source": "device.state"
+      },
+      "device": {
+        "label": "Устройство",
+        "multiple": true,
+        "source": "ancestor.name"
+      }
+    }

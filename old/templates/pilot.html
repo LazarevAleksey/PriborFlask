@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Эпизоды опытной эксплуатации</h2>
+  <table>
+    <thead><tr>
+      <th>Прибор</th><th>Начало</th><th>Конец</th><th>Результат</th><th>Вывод</th><th>Заметки</th><th class="c">Действие</th>
+    </tr></thead>
+    <tbody>
+    {% for p in data.pilot_runs|reverse %}
+      {% set d = data.devices|selectattr('id','equalto',p.device)|first %}
+      <tr>
+        <td>{{ d.serial if d else p.device }}</td>
+        <td>{{ p.started or '—' }}</td>
+        <td>{% if p.closed %}{{ p.closed }}{% else %}<span class="badge b-pilot">идёт</span>{% endif %}</td>
+        <td>{{ p.result or '—' }}</td>
+        <td class="small">{{ p.conclusion or '—' }}</td>
+        <td class="small">
+          {% for n in p.notes %}
+            <div><span class="small">{{ n.ts.replace('T',' ') }} {{ n.who }}:</span> {{ n.text }}</div>
+          {% else %}—{% endfor %}
+        </td>
+        <td class="c">
+          {% if not p.closed %}
+          <form method="post" action="{{ url_for('pilot_note', run_id=p.id) }}" style="margin-bottom:4px">
+            <input name="text" placeholder="заметка" style="width:auto;display:inline-block;padding:2px 4px">
+            <select name="who" style="width:auto;display:inline-block;padding:2px 4px">
+              {% for e in employees_active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}
+            </select>
+            <button class="btn" type="submit">+</button>
+          </form>
+          <form method="post" action="{{ url_for('pilot_close', run_id=p.id) }}">
+            <select name="result" style="width:auto;display:inline-block;padding:2px 4px">
+              <option>успешно</option><option>с замечаниями</option><option>неудачно</option>
+            </select>
+            <input name="conclusion" placeholder="вывод" style="width:auto;display:inline-block;padding:2px 4px">
+            <select name="who" style="width:auto;display:inline-block;padding:2px 4px">
+              {% for e in employees_active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}
+            </select>
+            <button class="btn primary" type="submit">Закрыть</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="small">Эпизодов нет</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Начать опытную эксплуатацию</h2>
+  <form method="post" style="display:flex;gap:8px;flex-wrap:wrap">
+    <select name="dev_id" style="width:auto">
+      {% for d in data.devices if d.state=='Эксплуатация' and not d.pilot %}
+        <option value="{{ d.id }}">{{ d.serial }}</option>
+      {% endfor %}
+    </select>
+    <input type="date" name="date" value="{{ now_iso }}" style="width:auto">
+    <select name="who" style="width:auto">
+      {% for e in employees_active %}<option value="{{ e.fio }}">{{ e.fio }}</option>{% endfor %}
+    </select>
+    <button class="btn primary" type="submit" formaction="">Начать</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+<!-- modules/speedometers/templates/_modals_verify.html -->
+<!-- МОДАЛКА СВЕРКИ -->
+<div class="modal-backdrop" id="verify-modal">
+  <div class="modal">
+    <div class="modal-header">Сверка прибора</div>
+    <form method="post" action="/speedometers/verify_ok" id="verify-form">
+      <input type="hidden" name="device_id" id="verify-device-id">
+      <input type="hidden" name="return_url" id="verify-return-url">
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Модель</label>
+          <input type="text" id="verify-model" disabled>
+        </div>
+        <div class="form-group">
+          <label>Заводской номер</label>
+          <input type="text" id="verify-serial" disabled>
+        </div>
+        <div class="form-group">
+          <label>Год выпуска</label>
+          <input type="text" id="verify-year" disabled>
+        </div>
+        <div class="form-group">
+          <label>Дата последней проверки КИП</label>
+          <input type="text" id="verify-kip" disabled>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-close" onclick="closeVerifyModal()">Отмена</button>
+        <button type="submit" formaction="/speedometers/verify_not_found" class="btn" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a;">Не найден</button>
+        <button type="button" class="btn" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca;" onclick="showMismatchForm()">Есть расхождения</button>
+        <button type="submit" class="btn btn-primary">Всё верно</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- МОДАЛКА РАСХОЖДЕНИЙ -->
+<div class="modal-backdrop" id="mismatch-modal">
+  <div class="modal">
+    <div class="modal-header">Исправление данных</div>
+    <form method="post" action="/speedometers/verify_mismatch">
+      <input type="hidden" name="device_id" id="mismatch-device-id">
+      <input type="hidden" name="return_url" id="mismatch-return-url">
+      <div class="modal-body">
+
+        <!-- Текущий прибор (readonly) -->
+        <div class="attrs-readonly" style="margin-bottom: 14px;">
+          <div class="item"><b>Модель:</b> <span id="mismatch-current-model">—</span></div>
+          <div class="item"><b>Серийник:</b> <span id="mismatch-current-serial">—</span></div>
+          <div class="item"><b>Год:</b> <span id="mismatch-current-year">—</span></div>
+          <div class="item"><b>КИП:</b> <span id="mismatch-current-kip">—</span></div>
+        </div>
+
+        <!-- Сценарий -->
+        <div class="scenario-switch">
+          <label>
+            <input type="radio" name="scenario" value="replace" id="scenario-replace-radio">
+            <span>Прибор не тот</span>
+          </label>
+          <label>
+            <input type="radio" name="scenario" value="data" id="scenario-data-radio" checked>
+            <span>Данные не те</span>
+          </label>
+        </div>
+
+        <!-- Сценарий A: замена -->
+        <div id="scenario-replace-block" style="display:none;">
+          <div class="form-group">
+            <label>Прибор (замена из реестра)</label>
+            <select name="replacement_id" id="mismatch-replacement-id">
+              <option value="">— выберите —</option>
+              <option value="__manual__">Другой (ввести вручную)</option>
+            </select>
+          </div>
+          <div class="form-group manual-field" id="manual-field" style="display:none;">
+            <label>Новый серийный номер (вручную)</label>
+            <input type="text" name="serial_manual" id="mismatch-serial-manual"
+                   placeholder="Введите новый серийный номер">
+          </div>
+        </div>
+
+        <!-- Сценарий B: правка данных -->
+        <div id="scenario-data-block">
+          <div class="form-group">
+            <label>Год выпуска</label>
+            <input type="number" name="year" id="mismatch-year">
+          </div>
+          <div class="form-group">
+            <label>Дата КИП (ГГГГ-ММ-ДД)</label>
+            <input type="text" name="kip_last" id="mismatch-kip" placeholder="2026-12-31">
+          </div>
+        </div>
+
+        <!-- Бирка -->
+        <div class="form-group" style="margin-top: 14px;">
+          <div class="checkbox-line">
+            <input type="checkbox" name="tag_unreadable" id="mismatch-tag-unreadable">
+            <label for="mismatch-tag-unreadable" style="margin:0; font-size:13px; color:#374151;">
+              Бирка нечитаема / утеряна
+            </label>
+          </div>
+          <div class="hint">
+            Если отмечено — дата КИП не изменится, статус бирки сохранится (unreadable).
+          </div>
+        </div>
+
+        <!-- Комментарий -->
+        <div class="form-group">
+          <label>Комментарий (необязательно)</label>
+          <textarea name="comment" id="mismatch-comment" placeholder="Что обнаружено при сверке..."></textarea>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-close" onclick="closeMismatchModal()">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
