@@ -1,0 +1,87 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===== Виртуальные окружения =====
+venv/
+env/
+ENV/
+.venv/
+.virtualenv/
+
+# ===== Flask / приложение =====
+instance/
+*.sqlite
+*.sqlite3
+*.db
+
+# ===== Тесты / pytest =====
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# ===== ОС =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Бэкапы данных =====
+backup/
+*.bak
+*.bak2
+*.bak3
+*.bak_*
+*.bak4
+*.bak5
+*.bak6
+*.bak7
+*.bak8
+*.bak9
+
+# ===== Временные файлы =====
+*.tmp
+*.log
+tmp/
+temp/
+*.tmp.*
+
+# ===== Вложения (пользовательские) =====
+attachments/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.docx
+*.xlsx
