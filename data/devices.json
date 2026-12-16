@@ -626,15 +626,18 @@
       "year": 2017,
       "kip_last": "2027-06-23",
       "rep_last": "2028-12-27",
-      "state": "Эксплуатация",
-      "slot_id": "speed_vtp_2",
+      "state": "Не оказался на нужном месте",
+      "slot_id": null,
       "pilot": false,
       "note": "",
       "props": {},
       "last_verified_at": "2026-12-15",
       "last_verified_by": "Быковец Александр Борисович",
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "loc": "KIP",
+      "last_modified_at": "2026-12-16",
+      "last_modified_by": "Быковец Александр Борисович"
     },
     {
       "id": "dev-speed-49",
@@ -784,8 +787,8 @@
       "year": 2017,
       "kip_last": "2026-12-03",
       "rep_last": "2027-08-12",
-      "state": "Не оказался на нужном месте",
-      "slot_id": null,
+      "state": "Эксплуатация",
+      "slot_id": "speed_vtp_2",
       "pilot": false,
       "note": "",
       "props": {},
@@ -793,8 +796,8 @@
       "last_verified_by": null,
       "verify_status": null,
       "tag_status": "ok",
-      "loc": "KIP",
-      "last_modified_at": "2026-12-15",
+      "loc": "",
+      "last_modified_at": "2026-12-16",
       "last_modified_by": "Быковец Александр Борисович"
     },
     {

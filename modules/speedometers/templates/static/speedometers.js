@@ -99,8 +99,14 @@ function updateScenario() {
   }
 }
 
+
 function closeMismatchModal() {
   document.getElementById('mismatch-modal').classList.remove('open');
+}
+
+
+function closeVerifyModal() {
+  document.getElementById('verify-modal').classList.remove('open');
 }
 
 

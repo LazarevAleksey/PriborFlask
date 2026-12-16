@@ -527,6 +527,15 @@
       "applied": true,
       "replacement_id": "dev-speed-55",
       "comment": ""
+    },
+    {
+      "kind": "verify_mismatch",
+      "device_id": "dev-speed-48",
+      "user": "Быковец Александр Борисович",
+      "ts": "2026-12-16T13:05:51.526538",
+      "applied": true,
+      "replacement_id": "dev-speed-57",
+      "comment": ""
     }
   ],
   "audit_log": [
