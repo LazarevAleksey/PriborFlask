@@ -1,6 +1,8 @@
 {# modules/speedometers/templates/_table.html #}
 {# Таблица для десктопа. Использует контекст: rows, view, sort_field, sort_dir, base_url #}
 {% from "_verify_cell.html" import verify_icon, verify_date_cell %}
+{# modules/speedometers/templates/_table.html #}
+{% from "_verify_cell.html" import verify_icon, verify_date_cell %}
 <div class="table-wrap">
 <table>
   <thead>
@@ -20,176 +22,21 @@
       <th class="col-period">Периодичность</th>
       <th class="col-kip-date">{{ sort_header('След. проверка', 'kip_next', sort_field, sort_dir, base_url) }}</th>
       <th class="col-kip-status">{{ sort_header('КИП', 'kip_status', sort_field, sort_dir, base_url) }}</th>
-	  <th class="col-verified">Сверка</th>
+      <th class="col-verified">Сверка</th>
       <th class="col-actions" style="width: 120px; text-align: right;">Действия</th>
     </tr>
   </thead>
   <tbody>
   {% for row in rows %}
-    {% set dev = row.device %}
-    {% set dtype = row.device_type %}
-    {% set container = row.container %}
-
     {% if view == 'flat' %}
-      <tr class="row-main">
-        <td class="col-zone">{{ row.zone_display }}</td>
-        <td class="col-place">
-          {% if row.row_type == 'fuse' and row.chain %}
-            <div class="device-path">
-              {% for item in row.chain %}
-                {% if not loop.first %}<span class="sep">›</span>{% endif %}
-                {% if loop.last %}
-                  <span class="slot">{{ item }}</span>
-                {% elif 'муфта' in item|lower or 'стакан' in item|lower %}
-                  <span class="mufta">{{ item }}</span>
-                {% else %}
-                  <span class="place">{{ item }}</span>
-                {% endif %}
-              {% endfor %}
-            </div>
-          {% elif row.row_type == 'device' %}
-            {{ row.place.name }} <span style="color:#9ca3af;font-size:12px;">({{ row.place.id }})</span>
-          {% else %}
-            —
-          {% endif %}
-        </td>
-        <td class="col-container">
-          {% if row.row_type == 'device' and row.container and row.container.props and row.container.props.container_kind %}
-            {% if row.container.props.container_kind == 'mufta' %}<span class="badge badge-mufta">Муфта</span>
-            {% elif row.container.props.container_kind == 'stakan' %}<span class="badge badge-stakan">Стакан</span>{% endif %}
-          {% else %}—{% endif %}
-        </td>
-        <td class="col-type">{{ row.category_name or ('Предохранитель' if row.row_type == 'fuse' else '—') }}</td>
-        <td class="col-model">{{ row.device_type.name if row.device_type else '—' }}</td>
-        <td class="col-status">
-          {% if row.status == 'busy' %}<span class="badge badge-busy">● Занято</span>
-          {% else %}<span class="badge badge-free">○ Свободно</span>{% endif %}
-        </td>
-        <td class="col-serial">{{ row.device.serial if row.device else '—' }}</td>
-        <td class="col-kip-date">{{ row.kip_last if row.kip_last else '—' }}</td>
-        <td class="col-period">{{ row.kip_period }}</td>
-        <td class="col-kip-date">{{ row.kip_next if row.kip_next else '—' }}</td>
-        <td class="col-kip-status">
-          {% if row.kip_status == 'ok' %}<span class="badge badge-kip-ok">В норме</span>
-          {% elif row.kip_status == 'warn' %}<span class="badge badge-kip-warn">Скоро</span>
-          {% elif row.kip_status == 'overdue' %}<span class="badge badge-kip-over">Просрочено</span>
-          {% else %}<span class="badge badge-kip-empty">—</span>{% endif %}
-        </td>
-		<td class="col-verified">{{ verify_icon(row) }} {{ verify_date_cell(row) }}</td>
-        <td class="col-actions" style="text-align: right;">
-          {% if dev %}
-          <!-- <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.type_id or '' }}', '{{ dtype.name if dtype else '' }}', '{{ dev.serial or '' }}', '{{ dev.year or '' }}', '{{ row.kip_last or '' }}')" class="btn" style="padding: 4px 8px; font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">Сверка</button> -->
-          <button onclick='openVerifyModal(
-		  {{ dev.id|tojson }},
-		  {{ (dev.type_id or "")|tojson }},
-		  {{ (dtype.name if dtype else "")|tojson }},
-		  {{ (dev.serial or "")|tojson }},
-		  {{ (dev.year or "")|tojson }},
-		  {{ (row.kip_last or "")|tojson }},
-		  {{ (row.compatible_types or [])|tojson }},
-		  {{ (row.available_for_replace or [])|tojson }}
-			)' ...>Сверка</button>
-		  {% endif %}
-        </td>
-      </tr>
+      {% include "_table_row_flat.html" %}
     {% else %}
-
       {% if row.row_type == 'device' %}
-        <tr class="row-main">
-          <td class="col-zone">{{ row.zone_display }}</td>
-          <td>{{ row.place.name }} <span style="color:#9ca3af;font-size:12px;">({{ row.place.id }})</span></td>
-          <td class="col-container">
-            {% if container and container.props and container.props.container_kind %}
-              {% if container.props.container_kind == 'mufta' %}<span class="badge badge-mufta">Муфта</span>
-              {% elif container.props.container_kind == 'stakan' %}<span class="badge badge-stakan">Стакан</span>{% endif %}
-            {% else %}—{% endif %}
-          </td>
-          <td class="col-type">{{ row.category_name or '—' }}</td>
-          <td class="col-model">{{ dtype.name if dtype else '—' }}</td>
-          <td class="col-status"><span class="badge badge-busy">● Занято</span></td>
-          <td class="col-serial">{{ dev.serial if dev else '—' }}</td>
-          <td class="col-kip-date">{{ row.kip_last if row.kip_last else '—' }}</td>
-          <td class="col-period">{{ row.kip_period }}</td>
-          <td class="col-kip-date">{{ row.kip_next if row.kip_next else '—' }}</td>
-          <td class="col-kip-status">
-            {% if row.kip_status == 'ok' %}<span class="badge badge-kip-ok">В норме</span>
-            {% elif row.kip_status == 'warn' %}<span class="badge badge-kip-warn">Скоро</span>
-            {% elif row.kip_status == 'overdue' %}<span class="badge badge-kip-over">Просрочено</span>
-            {% else %}<span class="badge badge-kip-empty">—</span>{% endif %}
-          </td>
-		  <td class="col-verified">{{ verify_icon(row) }} {{ verify_date_cell(row) }}</td>
-          <td class="col-actions" style="text-align: right;">
-            {% if dev %}
-            <!-- <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.type_id or '' }}', '{{ dtype.name if dtype else '' }}', '{{ dev.serial or '' }}', '{{ dev.year or '' }}', '{{ row.kip_last or '' }}')" class="btn" style="padding: 4px 8px; font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">Сверка</button> -->
-            <button onclick='openVerifyModal(
-			  {{ dev.id|tojson }},
-			  {{ (dev.type_id or "")|tojson }},
-			  {{ (dtype.name if dtype else "")|tojson }},
-			  {{ (dev.serial or "")|tojson }},
-			  {{ (dev.year or "")|tojson }},
-			  {{ (row.kip_last or "")|tojson }},
-			  {{ (row.compatible_types or [])|tojson }},
-			  {{ (row.available_for_replace or [])|tojson }}
-			)' ...>Сверка</button>
-			{% endif %}
-          </td>
-        </tr>
-
+        {% include "_table_row_device.html" %}
       {% elif row.row_type == 'fuse' %}
-        <tr class="row-fuse">
-          <td class="col-zone">{{ row.zone_display }}</td>
-          <td class="place"><span class="tree-mark">{{ row.tree_mark }}</span>{{ row.place.name }}</td>
-          <td class="col-container">—</td>
-          <td class="col-type">Предохранитель</td>
-          <td class="col-model">{{ dtype.name if dtype else '—' }}</td>
-          <td class="col-status">
-            {% if dev %}<span class="badge badge-busy">● Занято</span>
-            {% else %}<span class="badge badge-free">○ Свободно</span>{% endif %}
-          </td>
-          <td class="col-serial">{{ dev.serial if dev else '—' }}</td>
-          <td class="col-kip-date">{{ row.kip_last if row.kip_last else '—' }}</td>
-          <td class="col-period">{{ row.kip_period }}</td>
-          <td class="col-kip-date">{{ row.kip_next if row.kip_next else '—' }}</td>
-          <td class="col-kip-status">
-            {% if row.kip_status == 'ok' %}<span class="badge badge-kip-ok">В норме</span>
-            {% elif row.kip_status == 'warn' %}<span class="badge badge-kip-warn">Скоро</span>
-            {% elif row.kip_status == 'overdue' %}<span class="badge badge-kip-over">Просрочено</span>
-            {% else %}<span class="badge badge-kip-empty">—</span>{% endif %}
-          </td>
-		  <td class="col-verified">{{ verify_icon(row) }} {{ verify_date_cell(row) }}</td>
-          <td class="col-actions" style="text-align: right;">
-            {% if dev %}
-            <!-- <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.type_id or '' }}', '{{ dtype.name if dtype else '' }}', '{{ dev.serial or '' }}', '{{ dev.year or '' }}', '{{ row.kip_last or '' }}')" class="btn" style="padding: 4px 8px; font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">Сверка</button> -->
-            <button onclick='openVerifyModal(
-			  {{ dev.id|tojson }},
-			  {{ (dev.type_id or "")|tojson }},
-			  {{ (dtype.name if dtype else "")|tojson }},
-			  {{ (dev.serial or "")|tojson }},
-			  {{ (dev.year or "")|tojson }},
-			  {{ (row.kip_last or "")|tojson }},
-			  {{ (row.compatible_types or [])|tojson }},
-			  {{ (row.available_for_replace or [])|tojson }}
-			)' ...>Сверка</button>
-			{% endif %}
-          </td>
-        </tr>
-
+        {% include "_table_row_fuse.html" %}
       {% elif row.row_type == 'empty' %}
-        <tr class="row-empty">
-          <td class="col-zone">{{ row.zone_display }}</td>
-          <td>{{ row.place.name }} <span style="color:#9ca3af;font-size:12px;">({{ row.place.id }})</span></td>
-          <td class="col-container">—</td>
-          <td class="col-type">—</td>
-          <td class="col-model">—</td>
-          <td class="col-status"><span class="badge badge-free">○ Свободно</span></td>
-          <td class="col-serial">—</td>
-          <td class="col-kip-date">—</td>
-          <td class="col-period">—</td>
-          <td class="col-kip-date">—</td>
-          <td class="col-kip-status"><span class="badge badge-kip-empty">—</span></td>
-		  <td class="col-verified">—</td>
-          <td class="col-actions"></td>
-        </tr>
+        {% include "_table_row_empty.html" %}
       {% endif %}
     {% endif %}
   {% endfor %}

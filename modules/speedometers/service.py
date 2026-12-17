@@ -251,34 +251,36 @@ def sort_rows(rows, sort_field, sort_dir, view="tree"):
         return rows
 
     def get_value(r):
-        if r["row_type"] == "empty":
+        place = r.get("place") or {}
+        dtype = r.get("device_type") or {}
+        rt = r["row_type"]
+
+        # Поля, которые есть у всех строк (включая empty)
+        if sort_field == "zone":
+            return r.get("zone_display", "")
+        if sort_field == "place":
+            return natural_sort_key(place.get("id", ""))
+        if sort_field == "status":
+            return r.get("status", "")
+
+        # Поля, которые есть только у device/fuse (у empty — заглушки)
+        if rt == "empty":
             if sort_field == "kip_status":
                 return 4
             if sort_field == "kip_last":
                 return "0000-00-00"
             if sort_field == "kip_next":
                 return "9999-99-99"
-            if sort_field == "place":
-                return natural_sort_key(r.get("place", {}).get("id", ""))
             return ""
 
-        place = r.get("place") or {}
-        dtype = r.get("device_type") or {}
-
-        if sort_field == "zone":
-            return r.get("zone_display", "")
-        elif sort_field == "model":
+        if sort_field == "model":
             return dtype.get("name", "")
-        elif sort_field == "status":
-            return r.get("status", "")
-        elif sort_field == "place":
-            return natural_sort_key(place.get("id", ""))
-        elif sort_field == "kip_status":
+        if sort_field == "kip_status":
             order = {"overdue": 0, "warn": 1, "ok": 2, "empty": 3}
             return order.get(r.get("kip_status"), 4)
-        elif sort_field == "kip_last":
+        if sort_field == "kip_last":
             return r.get("device", {}).get("kip_last", "0000-00-00") if r.get("device") else "0000-00-00"
-        elif sort_field == "kip_next":
+        if sort_field == "kip_next":
             kip_next = r.get("kip_next")
             if kip_next and "." in kip_next:
                 parts = kip_next.split(".")
@@ -286,6 +288,7 @@ def sort_rows(rows, sort_field, sort_dir, view="tree"):
             return kip_next or "9999-99-99"
         return ""
 
+    
     if view == "flat":
         parents = [r for r in rows if r["row_type"] in ("device", "empty")]
         children = [r for r in rows if r["row_type"] == "fuse"]

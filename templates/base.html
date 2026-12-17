@@ -3,25 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Учет приборов КИП — сортировочная горка</title>
+<title>Учет приборов СГ</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<div style="display:flex; justify-content:space-between; align-items:center;">
-    <div>
-        <h1>Учет приборов КИП — сортировочная горка</h1>
-		<div class="sub">Версия Flask · учет приборов</div>
-    </div>
-    <div style="text-align:right;">
+<div class="app-header">
+    <a href="{{ url_for('summary') }}" class="app-header-logo">
+        <h1>УЧЁТ ПРИБОРОВ</h1>
+    </a>
+    <div class="app-header-actions">
         {% if session.get('fio') %}
-            <span style="font-size:14px; margin-right:15px;">
-                {{ session['fio'] }} 
-                <span class="badge" style="background:#546e7a; color:#fff;">
-                    {{ session['role'] }}
-                </span>
+            <span class="user-info">
+                {{ session['fio'] }}
+                <span class="badge" style="background:#546e7a; color:#fff;">{{ session['role'] }}</span>
             </span>
-            <a href="{{ url_for('logout') }}" class="btn">Выйти</a>
+            <span class="user-role-mobile badge" style="background:#546e7a; color:#fff;">{{ session['role'] }}</span>
+            <button class="burger" onclick="document.getElementById('mobile-menu').classList.toggle('open')" title="Меню">☰</button>
+            <a href="{{ url_for('logout') }}" class="btn btn-logout" title="Выйти">Выйти</a>
         {% endif %}
     </div>
 </div>
@@ -30,29 +29,8 @@
   {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
 {% endwith %}
 
-<div class="tabs">
-  <a class="btn {% if active=='summary' %}primary{% endif %}" href="{{ url_for('summary') }}">Сводка</a>
-  <a class="btn {% if active=='devices' %}primary{% endif %}" href="{{ url_for('speedometers.slots_view') }}">Устройства</a>
-  <!-- <a class="btn {% if active=='registry' %}primary{% endif %}" href="{{ url_for('registry') }}">Реестр</a> -->
-  <div style="position: relative; display: inline-block;">
-    <a class="btn {% if active=='registry' %}primary{% endif %}" href="{{ url_for('registry') }}" style="display: inline-flex; align-items: center; gap: 4px;">
-      Реестр <span style="font-size: 10px;">▼</span>
-    </a>
-    <div style="position: absolute; background: #fff; min-width: 180px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); z-index: 10; border-radius: 6px; border: 1px solid #e5e7eb; display: none; top: 100%; left: 0;" class="dropdown-menu">
-      <a href="{{ url_for('registry') }}" style="display: block; padding: 8px 16px; color: #374151; text-decoration: none; font-size: 13px; border-bottom: 1px solid #f3f4f6;">Скоростемеры</a>
-      <a href="{{ url_for('fuses.registry_fuses') }}" style="display: block; padding: 8px 16px; color: #374151; text-decoration: none; font-size: 13px;">Предохранители</a>
-    </div>
-  </div>
-  <a class="btn {% if active=='swap' %}primary{% endif %}" href="{{ url_for('swap') }}">Замены</a>
-  <a class="btn {% if active=='events' %}primary{% endif %}" href="{{ url_for('events') }}">События</a>
-  <a class="btn {% if active=='pilot' %}primary{% endif %}" href="{{ url_for('pilot') }}">Опытная</a>
-  <a class="btn {% if active=='audit' %}primary{% endif %}" href="{{ url_for('audit') }}">История</a>
-  <a class="btn {% if active=='refs' %}primary{% endif %}" href="{{ url_for('refs_view') }}">Справочники</a>
-  {% if session.get('role') == 'admin' %}
-	<a class="btn {% if active=='users' %}primary{% endif %}" href="{{ url_for('users_bp.list') }}">Пользователи</a>
-  {% endif %}
-  <a class="btn {% if active=='settings' %}primary{% endif %}" href="{{ url_for('settings') }}">Настройки</a>
-</div>
+{% include "_mobile_menu.html" %}
+
 
 {% block content %}{% endblock %}
 

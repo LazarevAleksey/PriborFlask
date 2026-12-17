@@ -1,0 +1,34 @@
+{# templates/_mobile_menu.html #}
+{# Мобильное меню (бургер — в base.html). Использует session для проверки роли. #}
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="{{ url_for('summary') }}" class="mobile-menu-item">Сводка</a>
+  <a href="{{ url_for('speedometers.slots_view') }}" class="mobile-menu-item">Устройства</a>
+  <a href="{{ url_for('registry') }}" class="mobile-menu-item">Реестр</a>
+  <a href="{{ url_for('swap') }}" class="mobile-menu-item">Замены</a>
+  <a href="{{ url_for('events') }}" class="mobile-menu-item">События</a>
+  <a href="{{ url_for('pilot') }}" class="mobile-menu-item">Опытная</a>
+  <a href="{{ url_for('audit') }}" class="mobile-menu-item">История</a>
+  <a href="{{ url_for('refs_view') }}" class="mobile-menu-item">Справочники</a>
+  <a href="{{ url_for('settings') }}" class="mobile-menu-item">Настройки</a>
+  {% if session.get('role') == 'admin' %}
+    <a href="{{ url_for('users_bp.list') }}" class="mobile-menu-item">Пользователи</a>
+  {% endif %}
+</div>
+
+<script>
+  document.querySelectorAll('.mobile-menu-item').forEach(function(link) {
+    link.addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.remove('open');
+    });
+  });
+  document.addEventListener('click', function(e) {
+    var menu = document.getElementById('mobile-menu');
+    var burger = document.querySelector('.burger');
+    if (menu && menu.classList.contains('open')) {
+      if (!menu.contains(e.target) && (!burger || !burger.contains(e.target))) {
+        menu.classList.remove('open');
+      }
+    }
+  });
+</script>

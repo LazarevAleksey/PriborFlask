@@ -263,3 +263,139 @@ tr.row-empty td { color: #9ca3af; font-style: italic; }
   background: #fff;
 }
 .col-verified { width: 130px; white-space: nowrap; }
+
+/* ===== Шапка ===== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.app-header-logo {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.app-header-logo h1 {
+  margin: 0;
+}
+.app-header-logo:hover h1 {
+  color: #1e40af;
+}
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Пользователь (десктоп) */
+.user-info {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Роль (мобильный) */
+.user-role-mobile {
+  display: none;
+}
+
+/* Бургер — иконка в рамке, прозрачный */
+.burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #1f2937;
+  align-items: center;
+  justify-content: center;
+}
+.burger:hover {
+  background: #f3f4f6;
+}
+
+/* Кнопка «Выйти» — с зазором от бургера */
+.btn-logout {
+  margin-left: 4px;
+}
+
+/* ===== Мобильное меню ===== */
+.mobile-menu {
+  display: none;
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 260px;
+  background: #fff;
+  z-index: 1000;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+  padding: 60px 0 20px;
+  transform: translateX(100%);
+  transition: transform 0.2s;
+}
+.mobile-menu.open {
+  display: block;
+  transform: translateX(0);
+}
+.mobile-menu-item {
+  display: block;
+  padding: 14px 20px;
+  font-size: 15px;
+  color: #1f2937;
+  text-decoration: none;
+  border-bottom: 1px solid #f3f4f6;
+}
+.mobile-menu-item:hover { background: #eff6ff; }
+.mobile-menu-item:active { background: #dbeafe; }
+
+/* ===== Мобильная адаптация ===== */
+@media (max-width: 768px) {
+  .burger { display: inline-flex; }
+  .user-info { display: none; }
+  .user-role-mobile { display: inline-block; }
+  .desktop-only { display: none; }
+  .app-header-actions { gap: 8px; }
+  .btn-logout { padding: 6px 10px; font-size: 13px; }
+}
+
+/* Кнопка «Фильтры» — по умолчанию скрыта (десктоп) */
+.filters-toggle { display: none; }
+
+@media (max-width: 768px) {
+  /* На мобильном — кнопка видна */
+  .filters-toggle {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+    cursor: pointer;
+  }
+  .filters-toggle:hover { background: #f3f4f6; }
+
+  /* Панель фильтров — по умолчанию скрыта */
+  .filters { display: none; }
+  .filters.open { display: flex; }
+}
+
+.search-toggle { display: none; }
+@media (max-width: 768px) {
+  .search-toggle {
+    display: block; width: 100%; text-align: left;
+    padding: 12px 16px; margin-bottom: 8px;
+    background: #fff; border: 1px solid #d1d5db;
+    border-radius: 8px; font-size: 14px; font-weight: 500;
+    color: #1f2937; cursor: pointer;
+  }
+  .search-bar { display: none; }
+  .search-bar.open { display: flex; }
+}

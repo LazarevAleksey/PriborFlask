@@ -1,0 +1,54 @@
+{# _mobile_card_device.html #}
+{# Мобильная карточка: device (скоростемер) или empty. Контекст: row #}
+{% set dev = row.device %}
+{% set dtype = row.device_type %}
+
+<div class="card">
+  <div class="card-main">
+    <div class="card-header">
+      <div class="card-title-block">
+        <h3 class="card-title">{{ row.place.name }}</h3>
+        <div class="card-meta">{{ row.zone_display }} · {{ dtype.name if dtype else '—' }} {% if dev %}· № {{ dev.serial }}{% endif %}</div>
+      </div>
+      <div class="card-badges">
+        {% if row.container and row.container.props and row.container.props.container_kind %}
+          <span class="badge badge-{{ row.container.props.container_kind }}">
+            {{ 'Муфта' if row.container.props.container_kind == 'mufta' else 'Стакан' }}
+          </span>
+        {% endif %}
+        <span class="badge {% if row.status == 'busy' %}badge-busy{% else %}badge-free{% endif %}">
+          {% if row.status == 'busy' %}● Занято{% else %}○ Свободно{% endif %}
+        </span>
+      </div>
+    </div>
+
+    {% if dev %}
+    <div class="card-dates">
+      <span>Посл.: {{ row.kip_last or '—' }}</span>
+      <span>Период: {{ row.kip_period }}</span>
+      <span>След.: {{ row.kip_next or '—' }}</span>
+      <span class="badge badge-kip-{% if row.kip_status == 'ok' %}ok{% elif row.kip_status == 'warn' %}warn{% else %}over{% endif %}">
+        {% if row.kip_status == 'ok' %}В норме
+        {% elif row.kip_status == 'warn' %}Скоро
+        {% elif row.kip_status == 'overdue' %}Просрочено
+        {% else %}—{% endif %}
+      </span>
+    </div>
+    {% endif %}
+
+    {% if dev %}
+    <div class="card-actions">
+      <button onclick='openVerifyModal(
+        {{ dev.id|tojson }},
+        {{ (dev.type_id or "")|tojson }},
+        {{ (dtype.name if dtype else "")|tojson }},
+        {{ (dev.serial or "")|tojson }},
+        {{ (dev.year or "")|tojson }},
+        {{ (row.kip_last or "")|tojson }},
+        {{ (row.compatible_types or [])|tojson }},
+        {{ (row.available_for_replace or [])|tojson }}
+      )' class="btn" style="flex: 1; padding: 10px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 14px; cursor: pointer;">Сверка</button>
+    </div>
+    {% endif %}
+  </div>
+</div>

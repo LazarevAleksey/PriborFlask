@@ -1,0 +1,27 @@
+{# _mobile_card_fuse.html #}
+{# Мобильная карточка-подстрока: fuse (предохранитель). Контекст: row #}
+{% set dev = row.device %}
+{% set dtype = row.device_type %}
+
+<div class="card-subrow">
+  <div class="card-subrow-top">
+    <span style="color:#4b5563;">├─ {{ row.place.name }}</span>
+    <span style="font-weight:500;">{{ dtype.name if dtype else '—' }} {% if dev %}{{ dev.serial }}{% endif %}</span>
+    <span class="badge {% if row.status == 'busy' %}badge-busy{% else %}badge-free{% endif %}">
+      {% if row.status == 'busy' %}● Занято{% else %}○ Свободно{% endif %}
+    </span>
+  </div>
+  {% if dev %}
+  <div class="card-subrow-dates">
+    <span>Посл.: {{ row.kip_last or '—' }}</span>
+    <span>Период: {{ row.kip_period }}</span>
+    <span>След.: {{ row.kip_next or '—' }}</span>
+    <span class="badge badge-kip-{% if row.kip_status == 'ok' %}ok{% elif row.kip_status == 'warn' %}warn{% else %}over{% endif %}">
+      {% if row.kip_status == 'ok' %}В норме
+      {% elif row.kip_status == 'warn' %}Скоро
+      {% elif row.kip_status == 'overdue' %}Просрочено
+      {% else %}—{% endif %}
+    </span>
+  </div>
+  {% endif %}
+</div>

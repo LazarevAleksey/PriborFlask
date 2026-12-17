@@ -1,7 +1,11 @@
 {# modules/speedometers/templates/_search_bar.html #}
 {# Форма поиска. Использует: view, current_filters, sort_field, sort_dir, request #}
 
-<form method="get" action="" class="search-bar">
+<button type="button" class="search-toggle" onclick="document.getElementById('search-panel').classList.toggle('open')">
+  🔍 Поиск
+</button>
+
+<form method="get" action="" class="search-bar" id="search-panel">
   <input type="hidden" name="view" value="{{ view }}">
   {% for k, vals in current_filters.items() %}
     {% for v in vals %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}

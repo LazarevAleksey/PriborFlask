@@ -1,0 +1,41 @@
+{# _table_row_fuse.html #}
+{# Строка дерева: fuse (предохранитель). Контекст: row #}
+{% set dev = row.device %}
+{% set dtype = row.device_type %}
+
+<tr class="row-fuse">
+  <td class="col-zone">{{ row.zone_display }}</td>
+  <td class="place"><span class="tree-mark">{{ row.tree_mark }}</span>{{ row.place.name }}</td>
+  <td class="col-container">—</td>
+  <td class="col-type">Предохранитель</td>
+  <td class="col-model">{{ dtype.name if dtype else '—' }}</td>
+  <td class="col-status">
+    {% if dev %}<span class="badge badge-busy">● Занято</span>
+    {% else %}<span class="badge badge-free">○ Свободно</span>{% endif %}
+  </td>
+  <td class="col-serial">{{ dev.serial if dev else '—' }}</td>
+  <td class="col-kip-date">{{ row.kip_last if row.kip_last else '—' }}</td>
+  <td class="col-period">{{ row.kip_period }}</td>
+  <td class="col-kip-date">{{ row.kip_next if row.kip_next else '—' }}</td>
+  <td class="col-kip-status">
+    {% if row.kip_status == 'ok' %}<span class="badge badge-kip-ok">В норме</span>
+    {% elif row.kip_status == 'warn' %}<span class="badge badge-kip-warn">Скоро</span>
+    {% elif row.kip_status == 'overdue' %}<span class="badge badge-kip-over">Просрочено</span>
+    {% else %}<span class="badge badge-kip-empty">—</span>{% endif %}
+  </td>
+  <td class="col-verified">{{ verify_icon(row) }} {{ verify_date_cell(row) }}</td>
+  <td class="col-actions" style="text-align: right;">
+    {% if dev %}
+    <button onclick='openVerifyModal(
+      {{ dev.id|tojson }},
+      {{ (dev.type_id or "")|tojson }},
+      {{ (dtype.name if dtype else "")|tojson }},
+      {{ (dev.serial or "")|tojson }},
+      {{ (dev.year or "")|tojson }},
+      {{ (row.kip_last or "")|tojson }},
+      {{ (row.compatible_types or [])|tojson }},
+      {{ (row.available_for_replace or [])|tojson }}
+    )' class="btn" style="padding: 4px 8px; font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">Сверка</button>
+    {% endif %}
+  </td>
+</tr>

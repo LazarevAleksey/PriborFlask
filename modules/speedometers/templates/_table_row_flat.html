@@ -1,0 +1,65 @@
+{# _table_row_flat.html #}
+{# Строка плоской таблицы (device / fuse / empty). Контекст: row #}
+{% set dev = row.device %}
+{% set dtype = row.device_type %}
+
+<tr class="row-main">
+  <td class="col-zone">{{ row.zone_display }}</td>
+  <td class="col-place">
+    {% if row.row_type == 'fuse' and row.chain %}
+      <div class="device-path">
+        {% for item in row.chain %}
+          {% if not loop.first %}<span class="sep">›</span>{% endif %}
+          {% if loop.last %}
+            <span class="slot">{{ item }}</span>
+          {% elif 'муфта' in item|lower or 'стакан' in item|lower %}
+            <span class="mufta">{{ item }}</span>
+          {% else %}
+            <span class="place">{{ item }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% elif row.row_type in ('device', 'empty') %}
+      {{ row.place.name }} <span style="color:#9ca3af;font-size:12px;">({{ row.place.id }})</span>
+    {% else %}
+      —
+    {% endif %}
+  </td>
+  <td class="col-container">
+    {% if row.row_type == 'device' and row.container and row.container.props and row.container.props.container_kind %}
+      {% if row.container.props.container_kind == 'mufta' %}<span class="badge badge-mufta">Муфта</span>
+      {% elif row.container.props.container_kind == 'stakan' %}<span class="badge badge-stakan">Стакан</span>{% endif %}
+    {% else %}—{% endif %}
+  </td>
+  <td class="col-type">{{ row.category_name or ('Предохранитель' if row.row_type == 'fuse' else '—') }}</td>
+  <td class="col-model">{{ row.device_type.name if row.device_type else '—' }}</td>
+  <td class="col-status">
+    {% if row.status == 'busy' %}<span class="badge badge-busy">● Занято</span>
+    {% else %}<span class="badge badge-free">○ Свободно</span>{% endif %}
+  </td>
+  <td class="col-serial">{{ row.device.serial if row.device else '—' }}</td>
+  <td class="col-kip-date">{{ row.kip_last if row.kip_last else '—' }}</td>
+  <td class="col-period">{{ row.kip_period }}</td>
+  <td class="col-kip-date">{{ row.kip_next if row.kip_next else '—' }}</td>
+  <td class="col-kip-status">
+    {% if row.kip_status == 'ok' %}<span class="badge badge-kip-ok">В норме</span>
+    {% elif row.kip_status == 'warn' %}<span class="badge badge-kip-warn">Скоро</span>
+    {% elif row.kip_status == 'overdue' %}<span class="badge badge-kip-over">Просрочено</span>
+    {% else %}<span class="badge badge-kip-empty">—</span>{% endif %}
+  </td>
+  <td class="col-verified">{{ verify_icon(row) }} {{ verify_date_cell(row) }}</td>
+  <td class="col-actions" style="text-align: right;">
+    {% if dev %}
+    <button onclick='openVerifyModal(
+      {{ dev.id|tojson }},
+      {{ (dev.type_id or "")|tojson }},
+      {{ (dtype.name if dtype else "")|tojson }},
+      {{ (dev.serial or "")|tojson }},
+      {{ (dev.year or "")|tojson }},
+      {{ (row.kip_last or "")|tojson }},
+      {{ (row.compatible_types or [])|tojson }},
+      {{ (row.available_for_replace or [])|tojson }}
+    )' class="btn" style="padding: 4px 8px; font-size: 12px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer;">Сверка</button>
+    {% endif %}
+  </td>
+</tr>

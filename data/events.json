@@ -536,6 +536,18 @@
       "applied": true,
       "replacement_id": "dev-speed-57",
       "comment": ""
+    },
+    {
+      "kind": "verify_ok",
+      "device_id": "dev-fuse-39",
+      "user": "Быковец Александр Борисович",
+      "ts": "2026-12-16T14:25:32.407320"
+    },
+    {
+      "kind": "verify_ok",
+      "device_id": "dev-fuse-39",
+      "user": "Быковец Александр Борисович",
+      "ts": "2026-12-16T14:25:43.493903"
     }
   ],
   "audit_log": [

@@ -1,5 +1,10 @@
 {% macro render_filters(filters_def, current, options_map) %}
-<div class="filters">
+
+<button type="button" class="filters-toggle" onclick="document.getElementById('filters-panel').classList.toggle('open')">
+  ⚙ Фильтры
+</button>
+
+<div class="filters" id="filters-panel">
   {% for key, fdef in filters_def.items() %}
     <div class="filter-group">
       <label>{{ fdef.label }}</label>

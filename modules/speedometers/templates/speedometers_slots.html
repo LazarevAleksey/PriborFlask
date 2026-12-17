@@ -8,7 +8,7 @@
 
 <div class="page-header">
   <div>
-    <a class="back" href="/">← На главную</a>
+    <!-- <a class="back" href="/">← На главную</a> -->
     <h1 class="page-title">Устройства → Скоростемеры</h1>
     <div class="page-subtitle">Все физические места типа «Скоростемер» на горке + запас участка. Всего строк: {{ total_count }}</div>
   </div>
@@ -18,8 +18,8 @@
 {% for k, vals in current_filters.items() %}
   {% for v in vals %}{% set _ = query_parts.append(k ~ '=' ~ v) %}{% endfor %}
 {% endfor %}
-{% if sort_field %}{% set _ = query_parts.append('sort=' ~ sort_field) %}{% endif %}
-{% if sort_dir %}{% set _ = query_parts.append('dir=' ~ sort_dir) %}{% endif %}
+
+
 {% if request.args.get('q') %}{% set _ = query_parts.append('q=' ~ request.args.get('q')) %}{% endif %}
 {% set filter_str = ('&' ~ query_parts|join('&')) if query_parts else '' %}
 

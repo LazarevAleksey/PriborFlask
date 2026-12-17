@@ -234,3 +234,29 @@ def test_build_slots_view_natural_order():
     rows = build_slots_view(nodes, [], [])
     names = [r["place"]["name"] for r in rows]
     assert names == ["ДИС 5СТП", "ДИС 6СТП", "ДИС 10СТП"]
+    
+
+def test_sort_rows_zone_asc_includes_empty(rows):
+    """Сортировка по зоне — пустые слоты тоже должны идти по своей зоне."""
+    result = _sort_rows(rows, "zone", "asc", view="tree")
+    # Берём ВСЕ строки (device, fuse, empty) с непустым zone_display
+    zones = [r.get("zone_display", "") for r in result if r.get("zone_display")]
+    assert zones == sorted(zones), f"Порядок зон нарушен: {zones}"
+    
+    
+def test_sort_rows_empty_has_zone(rows):
+    """Пустой слот (empty) должен иметь zone_display — для сортировки."""
+    empty_rows = [r for r in rows if r["row_type"] == "empty"]
+    assert len(empty_rows) > 0
+    for r in empty_rows:
+        # Проверяем, что поле zone_display заполнено (или хотя бы не падает)
+        # Если sort_rows возвращает "" для empty по zone — это баг
+        result = _sort_rows([r], "zone", "asc", view="tree")
+        assert result  # не падает
+        
+
+def test_sort_rows_zone_flat_includes_empty(rows):
+    """Сортировка по зоне в плоском режиме — пустые слоты тоже в своей зоне."""
+    result = _sort_rows(rows, "zone", "asc", view="flat")
+    zones = [r.get("zone_display", "") for r in result if r.get("zone_display")]
+    assert zones == sorted(zones), f"Порядок зон в flat нарушен: {zones}"

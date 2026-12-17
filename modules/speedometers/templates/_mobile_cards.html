@@ -1,9 +1,11 @@
 {# modules/speedometers/templates/_mobile_cards.html #}
 {# Мобильные карточки. Использует контекст: rows, view, sort_field, sort_dir, base_url #}
 {% from "_verify_cell.html" import verify_icon, verify_date_cell %}
+{# _mobile_cards.html #}
+{% from "_verify_cell.html" import verify_icon, verify_date_cell %}
+
 <div class="card-view">
 
-  <!-- Панель сортировки -->
   <div class="mobile-sort-bar">
     <label>Сортировка:</label>
     <select onchange="window.location.href=this.value">
@@ -21,139 +23,13 @@
   </div>
 
   {% for row in rows %}
-    {% set dev = row.device %}
-    {% set dtype = row.device_type %}
-
     {% if view == 'flat' %}
-      <!-- ПЛОСКАЯ: карточка = предохранитель или скоростемер -->
-      <div class="card">
-        <div class="card-main">
-          <div class="card-header">
-            <div class="card-title-block">
-              <h3 class="card-title">{{ dtype.name if dtype else '—' }} {% if dev %}{{ dev.serial }}{% endif %}</h3>
-              <div class="card-meta">
-                {% if row.chain %}{{ row.chain | join(' › ') }}{% else %}— в запасе —{% endif %}
-              </div>
-            </div>
-            <div class="card-badges">
-              <span class="badge {% if row.status == 'busy' %}badge-busy{% else %}badge-free{% endif %}">
-                {% if row.status == 'busy' %}● Занято{% else %}○ Свободно{% endif %}
-              </span>
-            </div>
-          </div>
-
-          {% if dev %}
-          <div class="card-dates">
-            <span>Посл.: {{ row.kip_last or '—' }}</span>
-            <span>Период: {{ row.kip_period }}</span>
-            <span>След.: {{ row.kip_next or '—' }}</span>
-			<span style="color: #6b7280;">Сверка:</span>
-			<span>{{ verify_date_cell(row) }} {{ verify_icon(row) }}</span>
-            <span class="badge badge-kip-{% if row.kip_status == 'ok' %}ok{% elif row.kip_status == 'warn' %}warn{% else %}over{% endif %}">
-              {% if row.kip_status == 'ok' %}В норме
-              {% elif row.kip_status == 'warn' %}Скоро
-              {% elif row.kip_status == 'overdue' %}Просрочено
-              {% else %}—{% endif %}
-            </span>
-          </div>
-          {% endif %}
-
-          {% if dev %}
-		  
-          <div class="card-actions">
-            <!-- <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.type_id or '' }}', '{{ dtype.name if dtype else '' }}', '{{ dev.serial or '' }}', '{{ dev.year or '' }}', '{{ row.kip_last or '' }}')">Сверка</button> -->
-            <button onclick='openVerifyModal(
-			  {{ dev.id|tojson }},
-			  {{ (dev.type_id or "")|tojson }},
-			  {{ (dtype.name if dtype else "")|tojson }},
-			  {{ (dev.serial or "")|tojson }},
-			  {{ (dev.year or "")|tojson }},
-			  {{ (row.kip_last or "")|tojson }},
-			  {{ (row.compatible_types or [])|tojson }},
-			  {{ (row.available_for_replace or [])|tojson }}
-			)'>Сверка</button>
-		    </div>
-          {% endif %}
-        </div>
-      </div>
-
+      {% include "_mobile_card_device.html" %}
     {% else %}
-      <!-- ДЕРЕВО: карточка = скоростемер (с подстроками предохранителей) -->
       {% if row.row_type == 'device' or row.row_type == 'empty' %}
-        <div class="card">
-          <div class="card-main">
-            <div class="card-header">
-              <div class="card-title-block">
-                <h3 class="card-title">{{ row.place.name }}</h3>
-                <div class="card-meta">{{ row.zone_display }} · {{ dtype.name if dtype else '—' }} {% if dev %}· № {{ dev.serial }}{% endif %}</div>
-              </div>
-              <div class="card-badges">
-                {% if row.container and row.container.props.container_kind %}
-                  <span class="badge badge-{{ row.container.props.container_kind }}">
-                    {{ 'Муфта' if row.container.props.container_kind == 'mufta' else 'Стакан' }}
-                  </span>
-                {% endif %}
-                <span class="badge {% if row.status == 'busy' %}badge-busy{% else %}badge-free{% endif %}">
-                  {% if row.status == 'busy' %}● Занято{% else %}○ Свободно{% endif %}
-                </span>
-              </div>
-            </div>
-
-            {% if dev %}
-            <div class="card-dates">
-              <span>Посл.: {{ row.kip_last or '—' }}</span>
-              <span>Период: {{ row.kip_period }}</span>
-              <span>След.: {{ row.kip_next or '—' }}</span>
-              <span class="badge badge-kip-{% if row.kip_status == 'ok' %}ok{% elif row.kip_status == 'warn' %}warn{% else %}over{% endif %}">
-                {% if row.kip_status == 'ok' %}В норме
-                {% elif row.kip_status == 'warn' %}Скоро
-                {% elif row.kip_status == 'overdue' %}Просрочено
-                {% else %}—{% endif %}
-              </span>
-            </div>
-            {% endif %}
-
-            {% if dev %}
-            <div class="card-actions">
-              <!-- <button onclick="openVerifyModal('{{ dev.id }}', '{{ dev.type_id or '' }}', '{{ dtype.name if dtype else '' }}', '{{ dev.serial or '' }}', '{{ dev.year or '' }}', '{{ row.kip_last or '' }}')">Сверка</button> -->
-              <button onclick='openVerifyModal(
-			  {{ dev.id|tojson }},
-			  {{ (dev.type_id or "")|tojson }},
-			  {{ (dtype.name if dtype else "")|tojson }},
-			  {{ (dev.serial or "")|tojson }},
-			  {{ (dev.year or "")|tojson }},
-			  {{ (row.kip_last or "")|tojson }},
-			  {{ (row.compatible_types or [])|tojson }},
-			  {{ (row.available_for_replace or [])|tojson }}
-			  )'>Сверка</button>
-			</div>
-            {% endif %}
-          </div>
-        </div>
-
+        {% include "_mobile_card_device.html" %}
       {% elif row.row_type == 'fuse' %}
-        <div class="card-subrow">
-          <div class="card-subrow-top">
-            <span style="color:#4b5563;">├─ {{ row.place.name }}</span>
-            <span style="font-weight:500;">{{ dtype.name if dtype else '—' }} {% if dev %}{{ dev.serial }}{% endif %}</span>
-            <span class="badge {% if row.status == 'busy' %}badge-busy{% else %}badge-free{% endif %}">
-              {% if row.status == 'busy' %}● Занято{% else %}○ Свободно{% endif %}
-            </span>
-          </div>
-          {% if dev %}
-          <div class="card-subrow-dates">
-            <span>Посл.: {{ row.kip_last or '—' }}</span>
-            <span>Период: {{ row.kip_period }}</span>
-            <span>След.: {{ row.kip_next or '—' }}</span>
-            <span class="badge badge-kip-{% if row.kip_status == 'ok' %}ok{% elif row.kip_status == 'warn' %}warn{% else %}over{% endif %}">
-              {% if row.kip_status == 'ok' %}В норме
-              {% elif row.kip_status == 'warn' %}Скоро
-              {% elif row.kip_status == 'overdue' %}Просрочено
-              {% else %}—{% endif %}
-            </span>
-          </div>
-          {% endif %}
-        </div>
+        {% include "_mobile_card_fuse.html" %}
       {% endif %}
     {% endif %}
   {% endfor %}
