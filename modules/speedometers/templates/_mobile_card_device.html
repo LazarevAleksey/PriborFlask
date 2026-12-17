@@ -3,7 +3,20 @@
 {% set dev = row.device %}
 {% set dtype = row.device_type %}
 
-<div class="card">
+<!-- <div class="card"> -->
+<div class="card {% if row.has_issues %}card-has-issues{% endif %}">
+	{% if row.has_issues %}
+  <div class="card-issues">
+    <details>
+      <summary>⚠ Замечания ({{ row.issues|length }})</summary>
+      <ul>
+        {% for issue in row.issues %}
+          <li>{{ issue.icon }} {{ issue.text }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+  </div>
+  {% endif %}
   <div class="card-main">
     <div class="card-header">
       <div class="card-title-block">

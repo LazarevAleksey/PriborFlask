@@ -164,3 +164,5 @@ def pending_reject(pending_id):
     result = verify.do_pending_reject(pending_id, user)
     flash(result["msg"], "info")
     return redirect(url_for("speedometers.pending_list"))
+    
+    

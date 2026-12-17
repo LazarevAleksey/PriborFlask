@@ -23,7 +23,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-1796491468065",
@@ -39,7 +40,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-14",
@@ -56,7 +58,8 @@
       "last_verified_at": "2026-12-13",
       "last_verified_by": "Быковец Александр Борисович",
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-15",
@@ -73,7 +76,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-16",
@@ -90,7 +94,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-17",
@@ -107,7 +112,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-18",
@@ -124,7 +130,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-19",
@@ -141,7 +148,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-20",
@@ -158,7 +166,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-21",
@@ -175,7 +184,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-22",
@@ -192,7 +202,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-23",
@@ -209,7 +220,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-24",
@@ -226,7 +238,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-25",
@@ -243,7 +256,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-26",
@@ -260,7 +274,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-27",
@@ -277,7 +292,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-28",
@@ -294,7 +310,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-29",
@@ -311,7 +328,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-30",
@@ -328,7 +346,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-31",
@@ -345,7 +364,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-32",
@@ -362,7 +382,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-33",
@@ -379,7 +400,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-34",
@@ -396,7 +418,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-35",
@@ -413,7 +436,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-36",
@@ -430,7 +454,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-37",
@@ -447,7 +472,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-38",
@@ -464,7 +490,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-39",
@@ -481,7 +508,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-40",
@@ -498,7 +526,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-41",
@@ -515,7 +544,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-42",
@@ -532,7 +562,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-43",
@@ -549,7 +580,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-44",
@@ -566,7 +598,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-45",
@@ -583,7 +616,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-46",
@@ -600,7 +634,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-47",
@@ -617,7 +652,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-48",
@@ -637,7 +673,8 @@
       "tag_status": "ok",
       "loc": "KIP",
       "last_modified_at": "2026-12-16",
-      "last_modified_by": "Быковец Александр Борисович"
+      "last_modified_by": "Быковец Александр Борисович",
+      "verify_result": null
     },
     {
       "id": "dev-speed-49",
@@ -651,10 +688,13 @@
       "pilot": false,
       "note": "",
       "props": {},
-      "last_verified_at": "2026-12-15",
-      "last_verified_by": "Быковец Александр Борисович",
+      "last_verified_at": "2026-12-17",
+      "last_verified_by": "Администратор Системы",
       "verify_status": "not_found",
-      "tag_status": "ok"
+      "tag_status": "unreadable",
+      "last_modified_at": "2026-12-17",
+      "last_modified_by": "Администратор Системы",
+      "verify_result": "not_found"
     },
     {
       "id": "dev-speed-50",
@@ -671,7 +711,8 @@
       "last_verified_at": "2026-12-15",
       "last_verified_by": "Быковец Александр Борисович",
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-51",
@@ -688,7 +729,8 @@
       "last_verified_at": "2026-12-15",
       "last_verified_by": "Быковец Александр Борисович",
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-52",
@@ -707,7 +749,8 @@
       "verify_status": null,
       "tag_status": "unreadable",
       "last_modified_at": "2026-12-15",
-      "last_modified_by": "Быковец Александр Борисович"
+      "last_modified_by": "Быковец Александр Борисович",
+      "verify_result": null
     },
     {
       "id": "dev-speed-53",
@@ -724,7 +767,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-54",
@@ -741,7 +785,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-55",
@@ -761,7 +806,8 @@
       "tag_status": "ok",
       "loc": "",
       "last_modified_at": "2026-12-15",
-      "last_modified_by": "Быковец Александр Борисович"
+      "last_modified_by": "Быковец Александр Борисович",
+      "verify_result": null
     },
     {
       "id": "dev-speed-56",
@@ -778,7 +824,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-57",
@@ -792,13 +839,14 @@
       "pilot": false,
       "note": "",
       "props": {},
-      "last_verified_at": null,
-      "last_verified_by": null,
+      "last_verified_at": "2026-12-17",
+      "last_verified_by": "Администратор Системы",
       "verify_status": null,
       "tag_status": "ok",
       "loc": "",
       "last_modified_at": "2026-12-16",
-      "last_modified_by": "Быковец Александр Борисович"
+      "last_modified_by": "Быковец Александр Борисович",
+      "verify_result": null
     },
     {
       "id": "dev-speed-58",
@@ -815,7 +863,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-speed-59",
@@ -832,7 +881,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-stock-1",
@@ -849,7 +899,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-stock-2",
@@ -866,7 +917,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-kip-1",
@@ -875,7 +927,7 @@
       "year": 2021,
       "kip_last": "",
       "rep_last": "",
-      "state": "В КИП",
+      "state": "Запас участка",
       "slot_id": "",
       "pilot": false,
       "note": "",
@@ -883,7 +935,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-kip-2",
@@ -900,7 +953,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-kip-3",
@@ -917,7 +971,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-01",
@@ -937,7 +992,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-02",
@@ -957,7 +1013,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-03",
@@ -977,7 +1034,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-04",
@@ -997,7 +1055,8 @@
       "last_verified_at": "2026-12-14",
       "last_verified_by": "Быковец Александр Борисович",
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-05",
@@ -1017,7 +1076,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-06",
@@ -1037,7 +1097,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-07",
@@ -1057,7 +1118,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-08",
@@ -1077,7 +1139,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-09",
@@ -1097,7 +1160,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-10",
@@ -1117,7 +1181,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-11",
@@ -1137,7 +1202,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-12",
@@ -1157,7 +1223,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-13",
@@ -1177,7 +1244,8 @@
       "last_verified_at": "2026-12-15",
       "last_verified_by": "Быковец Александр Борисович",
       "verify_status": "not_found",
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": "not_found"
     },
     {
       "id": "dev-fuse-14",
@@ -1197,7 +1265,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-15",
@@ -1217,7 +1286,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-16",
@@ -1237,7 +1307,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-17",
@@ -1257,7 +1328,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-18",
@@ -1277,7 +1349,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-19",
@@ -1297,7 +1370,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-20",
@@ -1317,7 +1391,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-21",
@@ -1337,7 +1412,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-22",
@@ -1357,7 +1433,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-23",
@@ -1377,7 +1454,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-24",
@@ -1397,7 +1475,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-25",
@@ -1417,7 +1496,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-26",
@@ -1437,7 +1517,8 @@
       "last_verified_at": "2026-12-15",
       "last_verified_by": "Быковец Александр Борисович",
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-27",
@@ -1457,7 +1538,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-28",
@@ -1477,7 +1559,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-29",
@@ -1497,7 +1580,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-30",
@@ -1517,7 +1601,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-31",
@@ -1537,7 +1622,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-32",
@@ -1557,7 +1643,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-33",
@@ -1577,7 +1664,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-34",
@@ -1597,7 +1685,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-35",
@@ -1617,7 +1706,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-36",
@@ -1637,7 +1727,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-37",
@@ -1657,7 +1748,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-38",
@@ -1677,7 +1769,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-39",
@@ -1697,7 +1790,8 @@
       "last_verified_at": "2026-12-16",
       "last_verified_by": "Быковец Александр Борисович",
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-40",
@@ -1717,7 +1811,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-41",
@@ -1737,7 +1832,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-42",
@@ -1757,7 +1853,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-43",
@@ -1777,7 +1874,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-44",
@@ -1797,7 +1895,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-45",
@@ -1817,7 +1916,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-46",
@@ -1837,7 +1937,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-47",
@@ -1857,7 +1958,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-48",
@@ -1874,10 +1976,11 @@
       "props": {
         "rating_a": 0.3
       },
-      "last_verified_at": null,
-      "last_verified_by": null,
+      "last_verified_at": "2026-12-17",
+      "last_verified_by": "Быковец Александр Борисович",
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-49",
@@ -1897,7 +2000,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     },
     {
       "id": "dev-fuse-50",
@@ -1917,7 +2021,8 @@
       "last_verified_at": null,
       "last_verified_by": null,
       "verify_status": null,
-      "tag_status": "ok"
+      "tag_status": "ok",
+      "verify_result": null
     }
   ]
 }

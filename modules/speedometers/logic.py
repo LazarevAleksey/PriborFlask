@@ -16,6 +16,22 @@ from datetime import datetime, date, timedelta
 from .utils import _natural_key
 
 
+def _collect_issues(dev):
+    """Собрать список замечаний для прибора."""
+    if not dev:
+        return []
+    issues = []
+    if dev.get("tag_status") == "unreadable":
+        issues.append({"type": "tag_unreadable", "icon": "⚠", "text": "Бирка нечитаема"})
+    if dev.get("pending_kip"):
+        issues.append({"type": "pending_kip", "icon": "⏳", "text": "Ожидает КИП"})
+    if dev.get("verify_status") == "not_found":
+        issues.append({"type": "not_found", "icon": "✗", "text": "Не найден"})
+    if dev.get("verify_result") == "mismatch":
+        issues.append({"type": "mismatch", "icon": "!", "text": "Расхождения"})
+    return issues
+
+
 def find_devices_by_slot(devices, slot_id):
     """Вернуть прибор, стоящий в слоте (или None)."""
     for d in devices:
@@ -105,6 +121,8 @@ def build_slots_view(nodes, devices, device_types, zone_labels=None, slot_types=
             "pending_kip": dev.get("pending_kip", False) if dev else False,
             "last_modified_at": format_date(dev.get("last_modified_at")) if dev else None,
             "tag_status": dev.get("tag_status", "ok") if dev else None,
+            "issues": _collect_issues(dev),
+            "has_issues": bool(_collect_issues(dev)),
             "zone_display": zone_display,
             "tree_mark": "",
             "parent_place_id": None,
@@ -135,6 +153,8 @@ def build_slots_view(nodes, devices, device_types, zone_labels=None, slot_types=
                     "pending_kip": fuse_dev.get("pending_kip", False) if fuse_dev else False,
                     "last_modified_at": format_date(fuse_dev.get("last_modified_at")) if fuse_dev else None,
                     "tag_status": dev.get("tag_status", "ok") if dev else None,
+                    "issues": _collect_issues(fuse_dev),
+                    "has_issues": bool(_collect_issues(fuse_dev)),
                     "zone_display": zone_display,
                     "tree_mark": mark,
                     "parent_place_id": slot["id"],

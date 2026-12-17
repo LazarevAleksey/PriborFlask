@@ -399,3 +399,12 @@ tr.row-empty td { color: #9ca3af; font-style: italic; }
   .search-bar { display: none; }
   .search-bar.open { display: flex; }
 }
+
+.card-has-issues { border-left: 4px solid #dc2626; }
+.card-issues { padding: 8px 16px; border-top: 1px solid #e5e7eb; }
+.card-issues details summary {
+  cursor: pointer; font-weight: 500; color: #dc2626;
+  padding: 4px 0;
+}
+.card-issues ul { margin: 8px 0 0; padding-left: 20px; }
+.card-issues li { margin: 4px 0; font-size: 13px; }

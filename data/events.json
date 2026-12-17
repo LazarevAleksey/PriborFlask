@@ -548,6 +548,51 @@
       "device_id": "dev-fuse-39",
       "user": "Быковец Александр Борисович",
       "ts": "2026-12-16T14:25:43.493903"
+    },
+    {
+      "id": "ev-1797528099216",
+      "ts": "2026-12-17T20:21",
+      "date": "2026-12-17",
+      "kind": "MOVE",
+      "device": "dev-kip-1",
+      "from": "KIP",
+      "to": "",
+      "who": "Быковец Александр Борисович",
+      "comment": ""
+    },
+    {
+      "kind": "verify_ok",
+      "device_id": "dev-speed-57",
+      "user": "Быковец Александр Борисович",
+      "ts": "2026-12-17T20:33:42.638413"
+    },
+    {
+      "kind": "verify_ok",
+      "device_id": "dev-fuse-48",
+      "user": "Быковец Александр Борисович",
+      "ts": "2026-12-17T20:34:26.546667"
+    },
+    {
+      "kind": "verify_ok",
+      "device_id": "dev-fuse-48",
+      "user": "Быковец Александр Борисович",
+      "ts": "2026-12-17T20:34:38.767744"
+    },
+    {
+      "kind": "verify_ok",
+      "device_id": "dev-speed-57",
+      "user": "Администратор Системы",
+      "ts": "2026-12-17T20:35:55.782460"
+    },
+    {
+      "kind": "verify_mismatch",
+      "device_id": "dev-speed-49",
+      "user": "Администратор Системы",
+      "ts": "2026-12-17T20:36:19.759061",
+      "applied": true,
+      "changes": {},
+      "tag_status": "unreadable",
+      "comment": ""
     }
   ],
   "audit_log": [
@@ -1333,6 +1378,24 @@
       "field": "loc",
       "old": "KIP",
       "new": "KIP"
+    },
+    {
+      "ts": "2026-12-17T20:21",
+      "who": "Быковец Александр Борисович",
+      "entity": "device",
+      "id": "dev-kip-1",
+      "field": "state",
+      "old": "В КИП",
+      "new": "Запас участка"
+    },
+    {
+      "ts": "2026-12-17T20:21",
+      "who": "Быковец Александр Борисович",
+      "entity": "device",
+      "id": "dev-kip-1",
+      "field": "slot_id",
+      "old": "",
+      "new": ""
     }
   ]
 }

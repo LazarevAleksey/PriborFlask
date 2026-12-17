@@ -95,49 +95,6 @@ def collect_rows():
     return rows, nodes, devices, refs, serials_by_type
 
 
-# def collect_rows():
-    # nodes = data_layer.load_structur().get("nodes", [])
-    # devices = data_layer.load_devices().get("devices", [])
-    # refs = data_layer.load_refs()
-    # device_types = refs.get("device_types", [])
-    # categories = {c["id"]: c["name"] for c in refs.get("equipment_categories", [])}
-    # zone_labels = get_zone_labels(refs)
-
-    # rows = build_slots_view(nodes, devices, device_types, zone_labels=zone_labels)
-    
-    ##Индекс типов: id → type
-    # type_by_id = {t["id"]: t for t in device_types}
-
-    # for r in rows:
-        # dtype = r.get("device_type")
-        # if dtype:
-            # r["category_name"] = categories.get(dtype.get("category_id"))
-        # else:
-            # r["category_name"] = None
-
-        ##Совместимые типы для слота
-        # slot_type = r["place"].get("type")  # slot_speed / slot_fuse / ...
-        # compatible = [
-            # {"id": t["id"], "name": t["name"]}
-            # for t in device_types
-            # if slot_type in (t.get("allowed_slot_types") or [])
-        # ]
-        # r["compatible_types"] = compatible
-        
-    # all_serials = sorted({d.get("serial") for d in devices if d.get("serial")})
-    ##Серийники по типам: {type_id: [serial, ...]}
-    # serials_by_type = {}
-    # for d in devices:
-        # tid = d.get("type_id")
-        # s = d.get("serial")
-        # if tid and s:
-            # serials_by_type.setdefault(tid, []).append(s)
-    # for tid in serials_by_type:
-        # serials_by_type[tid] = sorted(set(serials_by_type[tid]))
-        
-    # return rows, nodes, devices, refs, serials_by_type
-
-
 def collect_filter_options(rows, refs, view="tree"):
     """Собрать доступные значения для фильтров."""
     zones, bunches, tracks, models, devices = set(), set(), set(), set(), set()
